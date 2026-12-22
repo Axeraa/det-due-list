@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<!-- This policy makes the browser refuse every network request from the page. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='%2314233b'/%3E%3Cpath d='M3 4h6v2H3zM3 7h10v2H3zM3 10h4v2H3z' fill='%23fff'/%3E%3C/svg%3E">
+<title>Det Readiness Board</title>
+<style>
+:root{
+  color-scheme:light dark;
+  --page:#fff;--panel:#fff;--tint:#f4f6f8;--ink:#1b2430;--soft:#59636f;--line:#dde2e7;--edge:#aab3bd;--act:#1f4e8c;--on:#fff;
+  --over:#b3182d;--none:#76839a;--soon:#e0a100;--ok:#b4c8da;
+  --s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac;--s6:#008a17;--s7:#6a4ce2;--s8:#ec4647;
+}
+@media (prefers-color-scheme:dark){:root{
+  --page:#15191e;--panel:#15191e;--tint:#1f252c;--ink:#e6e9ed;--soft:#a0aab5;--line:#303840;--edge:#5c6772;--act:#8ab6ee;--on:#101418;
+  --over:#ef5468;--none:#8391a8;--soon:#e8b021;--ok:#48667f;
+  --s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--s7:#9887ef;--s8:#eb6263;
+}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--page);color:var(--ink);font:14px/1.45 "Segoe UI",system-ui,-apple-system,"Noto Sans",sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--act);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+h1{font-size:16px;font-weight:600}
+h2{font-size:17px;font-weight:600;line-height:1.3}
+h3{font-size:14px;font-weight:600}
+main,.bar-in,footer{max-width:1200px;margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid var(--line)}
+.bar-in{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;min-height:54px;padding-top:8px;padding-bottom:8px}
+main{padding-top:20px}
+footer{margin-top:40px;padding-top:14px;padding-bottom:32px;color:var(--soft);font-size:13px;display:flex;flex-wrap:wrap;gap:4px 20px}
+.soft{color:var(--soft)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+/* controls */
+.btn{border:1px solid var(--edge);background:var(--panel);padding:5px 12px;border-radius:4px;cursor:pointer}
+.btn:hover{background:var(--tint)}
+.btn.main{background:var(--act);border-color:var(--act);color:var(--on)}
+.btn.main:hover{filter:brightness(1.1)}
+.btn.small{padding:2px 9px;font-size:13px}
+.link{border:0;background:none;padding:0;color:var(--act);cursor:pointer}
+.link:hover{text-decoration:underline}
+input[type=text],input[type=date],input[type=number],input[type=search],select{background:var(--panel);border:1px solid var(--edge);border-radius:4px;padding:4px 8px;min-width:0;max-width:100%;min-height:32px}
+input[type=checkbox]{width:15px;height:15px;accent-color:var(--act);margin:0;flex:none}
+label.f{display:grid;gap:4px;font-size:13px;color:var(--soft);align-content:end}
+label.f>*{font-size:14px;color:var(--ink)}
+label.i{display:flex;gap:8px;align-items:center}
+.checks{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
+.checks label,label.c{display:flex;gap:6px;align-items:center}
+#win{width:64px}
+
+/* files */
+.intro{max-width:66ch;margin:20px 0 22px}
+.intro h2{font-size:22px;margin-bottom:6px}
+.slots{border:1px solid var(--line);border-radius:4px}
+.slot{display:grid;grid-template-columns:130px 1fr auto;gap:4px 16px;align-items:center;padding:14px 16px;position:relative;cursor:pointer}
+.slot+.slot{border-top:1px solid var(--line)}
+.slot:hover .btn{background:var(--tint)}
+.slot.over{background:var(--tint)}
+.slot input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.slot:focus-within{outline:2px solid var(--act);outline-offset:-2px}
+.slot strong{font-weight:600}
+.slot span{color:var(--soft);overflow-wrap:anywhere}
+.after{margin-top:16px;max-width:66ch;display:grid;gap:12px}
+.compact .intro,.compact .after{display:none}
+.compact .slot{padding:7px 12px}
+.err{border:1px solid var(--over);border-radius:4px;padding:10px 14px;margin:0 0 16px}
+
+/* settings that apply to every tab, then the tabs */
+.controls{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;margin:16px 0 4px}
+nav{display:flex;flex-wrap:wrap;gap:0 22px;border-bottom:1px solid var(--line);margin:14px 0 18px}
+nav button{border:0;background:none;padding:8px 0;margin-bottom:-1px;border-bottom:2px solid transparent;cursor:pointer;color:var(--soft)}
+nav button:hover{color:var(--ink)}
+nav button[aria-current=page]{color:var(--ink);font-weight:600;border-bottom-color:var(--act)}
+#todo{margin:-4px 0 16px}
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{padding:10px 0;cursor:pointer;font-weight:600}
+.in{padding:0 0 16px 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px 20px}
+.grid h3{grid-column:1/-1;padding-top:14px;margin-top:6px;border-top:1px solid var(--line)}
+.grid h3:first-child{border:0;padding:0;margin:0}
+.grid .wide{grid-column:1/-1}
+
+/* tables */
+.b{margin-bottom:34px}
+.head{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;margin:4px 0 10px}
+.scroll{overflow:auto}
+@media screen and (min-width:1100px){
+  #list .roomy{overflow:visible}
+  #list .roomy thead th{position:sticky;top:0;background:var(--page);z-index:1;box-shadow:inset 0 -1px var(--edge)}
+}
+table{border-collapse:collapse;width:100%}
+th{text-align:left;font-weight:400;font-size:13px;color:var(--soft);padding:6px 12px;border-bottom:1px solid var(--edge);white-space:nowrap;vertical-align:bottom}
+td{padding:7px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th:first-child,td:first-child{padding-left:0}
+#board td{vertical-align:middle}
+.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mid{text-align:center}
+.name{font-weight:600}
+.zero{color:var(--soft);opacity:.7}
+#board tbody tr[data-det]{cursor:pointer}
+#board tbody tr[data-det]:hover{background:var(--tint)}
+.det{white-space:nowrap}
+.tot td{border-bottom:0;font-weight:600}
+.pct{font-weight:600}
+.bar{display:flex;gap:1px;height:12px;min-width:200px}
+.bar i{display:block;min-width:2px}
+.many td,.many th{padding-left:8px;padding-right:8px}
+.many .bar{min-width:120px}
+.k-over{background:var(--over)}
+.k-soon{background:var(--soon)}
+.k-ok{background:var(--ok)}
+.k-none{background:repeating-linear-gradient(135deg,var(--none) 0 2px,transparent 2px 4px);box-shadow:inset 0 0 0 1px var(--none)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--soft)}
+.legend i,.tag i{display:inline-block;width:10px;height:10px;margin-right:6px}
+.tag{white-space:nowrap}
+.tag b{font-weight:400;font-variant-numeric:tabular-nums}
+.tag .k-over~b{font-weight:600}
+.tag small{display:block;color:var(--soft);font-size:12px;padding-left:16px}
+#list .k-ok~small{display:none}
+.gh td{background:var(--tint);font-weight:600;padding-left:12px}
+.tabs{margin-bottom:10px}
+.empty{padding:18px 0;color:var(--soft)}
+.months{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(max-content,1fr);overflow-x:auto}
+.month{min-width:74px;text-align:center;font-size:13px;color:var(--soft)}
+.cols{height:130px;display:flex;justify-content:center;align-items:end;gap:2px;border-bottom:1px solid var(--edge);margin-bottom:6px;padding:0 6px}
+.cols div{width:18px;display:flex;flex-direction:column;justify-content:end;height:100%;color:var(--ink);font-size:12px;font-variant-numeric:tabular-nums}
+.cols i{display:block;border-radius:2px 2px 0 0}
+#review ul{margin:8px 0 0;padding-left:18px}
+#review ul.two{columns:2 280px}
+#review li{break-inside:avoid;margin-bottom:4px}
+textarea{width:100%;font:13px/1.5 ui-monospace,Consolas,monospace;background:var(--tint);border:1px solid var(--line);border-radius:4px;padding:8px}
+
+/* privacy notice and tutorial */
+dialog{border:1px solid var(--edge);border-radius:6px;padding:24px;max-width:540px;width:calc(100% - 32px);background:var(--page);color:var(--ink)}
+dialog::backdrop{background:rgba(15,20,27,.5)}
+dialog ul{margin:12px 0;padding-left:18px;display:grid;gap:6px}
+dialog .foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:20px}
+#shade{position:fixed;inset:0;z-index:5}
+#spot{position:fixed;z-index:6;border-radius:4px;box-shadow:0 0 0 2px var(--act),0 0 0 9999px rgba(15,20,27,.5);pointer-events:none}
+#tip{position:fixed;z-index:7;width:340px;max-width:calc(100vw - 24px);background:var(--page);border:1px solid var(--edge);border-radius:6px;padding:16px}
+#tip p{margin:6px 0 14px}
+#tip .foot{display:flex;gap:8px;align-items:center;justify-content:space-between}
+#print{display:none}
+@media (max-width:700px){
+  main,.bar-in,footer{padding-left:16px;padding-right:16px}
+  .slot{grid-template-columns:1fr auto}
+  .slot span{grid-column:1/-1;grid-row:2}
+}
+@media print{
+  @page{size:letter landscape;margin:10mm 11mm 12mm;@bottom-right{content:"Page " counter(page) " of " counter(pages);font:8pt sans-serif}}
+  :root{color-scheme:light;--page:#fff;--panel:#fff;--tint:#eee;--ink:#000;--soft:#333;--line:#bbb;--edge:#000;--over:#b3182d;--none:#667;--soon:#e0a100;--ok:#a9c3dc}
+  body{background:#fff;font-size:10.5pt}
+  body>*:not(#print){display:none!important}
+  #print{display:block}
+  *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .sheet{break-after:page}
+  .sheet:last-child{break-after:auto}
+  .sheet h2{font-size:20pt}
+  .sheet .meta{margin:2pt 0 8pt}
+  .sheet table.sum{border-top:2pt solid #000}
+  .sheet th.top{padding:0 0 4pt;white-space:normal;color:#000;font-weight:400;font-size:10.5pt;border-bottom:2pt solid #000}
+  .sheet td,.sheet th{padding:4pt 6pt}
+  .sheet tr{break-inside:avoid}
+  .sheet thead{display:table-header-group}
+  .mark{font-size:9pt;font-weight:700;text-align:center;color:#000;white-space:normal}
+  div.mark{margin-bottom:8pt}
+  .det button{color:#000}
+  .pct{font-size:12pt}
+  .bar{min-width:90pt;height:9pt}
+  /* one line per person, so a det of up to about 70 people fits on two pages */
+  .tag small{display:none}
+  .list .hd{display:flex;align-items:baseline;gap:14pt}
+  .list h2{font-size:14pt;white-space:nowrap}
+  .list .meta{margin:0;font-size:8.5pt}
+  .list .legend{margin-left:auto;font-size:8.5pt;gap:0 9pt;flex-wrap:nowrap;white-space:nowrap}
+  .list div.mark{margin-bottom:3pt}
+  .list td,.list tr:last-child th{font-size:9pt;line-height:11pt;padding:1.6pt 6pt;white-space:nowrap}
+  .list.small td{font-size:8pt;line-height:9.6pt;padding:1pt 6pt}
+}
+</style>
+</head>
+<body>
+<header><div class="bar-in">
+  <h1 id="title">Det Readiness Board</h1>
+  <div class="row">
+    <button class="btn" id="help">Tutorial</button>
+    <span id="actions" class="row" hidden>
+      <button class="btn" id="clear">Clear data</button>
+      <span class="row" id="printBox"><select id="printDet" aria-label="Det to print"></select><button class="btn main" id="printAll">Print</button></span>
+    </span>
+  </div>
+</div></header>
+<main>
+  <div id="err" class="err" role="alert" hidden></div>
+  <div id="load">
+    <div class="intro">
+      <h2>PHA and dental readiness, split by det</h2>
+      <p class="soft">Add the muster sheet for names and dets, and the MRRS export for due dates. The two are matched by name.</p>
+    </div>
+    <div class="slots" id="files">
+      <label class="slot" id="slotR"><input type="file" id="fileR" accept=".xlsx,.xlsm,.xls,.csv" aria-label="Muster sheet"><strong>Muster sheet</strong><span id="infoR" aria-live="polite"></span><b class="btn small" id="pickR" style="font-weight:400" aria-hidden="true"></b></label>
+      <label class="slot" id="slotM"><input type="file" id="fileM" accept=".xlsx,.xlsm,.xls,.csv" aria-label="MRRS export"><strong>MRRS export</strong><span id="infoM" aria-live="polite"></span><b class="btn small" id="pickM" style="font-weight:400" aria-hidden="true"></b></label>
+    </div>
+    <div class="after">
+      <p class="soft">First time here? <button class="link" id="help2">Take the tutorial</button>, or <button class="link" id="sample">load made-up people</button> and look around.</p>
+    </div>
+  </div>
+  <div id="app" hidden>
+    <div class="controls mrrs" id="controls">
+      <label class="i">As of <input type="date" id="asof" autocomplete="off"></label>
+      <label class="i">Due soon: within <input type="number" id="win" min="0" max="365" step="1" autocomplete="off"> days</label>
+      <div class="checks" id="items" role="group" aria-label="Items to track"></div>
+    </div>
+    <nav id="nav" aria-label="Sections">
+      <button data-view="overview" class="mrrs">Overview</button>
+      <button data-view="names" id="navNames">Names</button>
+      <button data-view="checks" id="navChecks">Checks</button>
+      <button data-view="settings">Settings</button>
+    </nav>
+    <p id="todo" hidden></p>
+    <div data-panel="overview">
+      <section class="b">
+        <h2 id="lead"></h2>
+        <div class="head"><span class="soft" id="sub"></span><div class="legend" id="legend"></div></div>
+        <div class="scroll"><table id="board"></table></div>
+      </section>
+      <section class="b" id="monthsBox">
+        <div class="head"><h2>Coming due by month</h2><div class="row"><div class="legend" id="mlegend"></div><select id="mdet" aria-label="Det shown in the chart"></select></div></div>
+        <div class="months" id="months"></div>
+      </section>
+    </div>
+    <div data-panel="names">
+      <div class="row tabs" id="filters">
+        <select id="tabs" aria-label="Choose a det"></select>
+        <input type="search" id="q" placeholder="Find a name" aria-label="Find a name" autocomplete="off">
+        <select id="sort" aria-label="Sort names" autocomplete="off"><option value="urgent">Most urgent first</option><option value="name">Name, A to Z</option></select>
+        <label class="c mrrs"><input type="checkbox" id="onlydue" autocomplete="off">Only people due</label>
+        <button class="btn" id="printOne">Print this list</button>
+      </div>
+      <h2 id="ltitle" class="soft" style="font-size:14px;font-weight:400;margin-bottom:8px"></h2>
+      <div id="list"></div>
+    </div>
+    <div data-panel="checks" id="review"></div>
+    <div data-panel="settings" class="grid" id="map"></div>
+  </div>
+</main>
+<footer><span>Not an official government site.</span><button class="link" id="privacy">Privacy notice</button></footer>
+<dialog id="notice" aria-labelledby="noticeTitle">
+  <h2 id="noticeTitle">Before you load a roster</h2>
+  <ul>
+    <li>Your files are opened by this browser and stay on this computer. The page is blocked from sending data anywhere.</li>
+    <li>Names and dates are held only while the tab is open. Refreshing or closing it clears them. Pages you print or save as PDF are yours to protect.</li>
+    <li>The page sets no cookies and has no analytics. It saves your settings in this browser, never anyone's name or dates.</li>
+    <li>If you opened this from a web address, the host can see that the page was visited, but not your files.</li>
+  </ul>
+  <p>Rosters and MRRS exports contain personal and medical information. Use them only on a government or command-approved device, and follow your command's DoD, HIPAA and Privacy Act rules.</p>
+  <div class="foot"><label class="c"><input type="checkbox" id="quiet" autocomplete="off">Don't show this again on this device</label><button class="btn main" id="agree" autofocus>I understand</button></div>
+</dialog>
+<div id="tour" hidden>
+  <div id="shade"></div><div id="spot"></div>
+  <div id="tip" role="dialog" aria-modal="true" aria-labelledby="tipTitle" aria-describedby="tipText">
+    <h2 id="tipTitle"></h2><p id="tipText"></p>
+    <div class="foot"><span class="soft" id="tipCount"></span><span class="row"><button class="btn" id="tipEnd">Close</button><button class="btn" id="tipBack">Back</button><button class="btn main" id="tipNext">Next</button></span></div>
+  </div>
+</div>
+<div id="print"></div>
+<script>
+'use strict';
+
+/* ==================== 1. Reading files ==================== */
+
+/* A Problem carries a message written for the person using the page. */
+class Problem extends Error {}
+
+const clean = s => String(s ?? '').replace(/[\s\u00a0]+/g, ' ').trim();
+const tags = (node, name) => [...node.getElementsByTagNameNS('*', name)];
+
+async function inflate(bytes) {
+  if (typeof DecompressionStream === 'undefined')
+    throw new Problem('This browser is too old to open .xlsx files. Update it, or save the sheet as CSV.');
+  const out = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+  return new Uint8Array(await new Response(out).arrayBuffer());
+}
+
+/* An .xlsx file is a zip of XML files. Returns a function that opens one of them by name. */
+function openZip(buf) {
+  const v = new DataView(buf), broken = new Problem('This file is damaged or incomplete. Export it again.');
+  let end = -1;
+  for (let i = buf.byteLength - 22; i >= Math.max(0, buf.byteLength - 65558); i--)
+    if (v.getUint32(i, true) === 0x06054b50) { end = i; break }
+  if (end < 0) throw broken;
+  const files = {}, total = v.getUint16(end + 10, true);
+  let p = v.getUint32(end + 16, true);
+  for (let i = 0; i < total; i++) {
+    const len = v.getUint16(p + 28, true), name = new TextDecoder().decode(new Uint8Array(buf, p + 46, len));
+    files[name.replace(/^\//, '').toLowerCase()] = {method: v.getUint16(p + 10, true), size: v.getUint32(p + 20, true), at: v.getUint32(p + 42, true)};
+    p += 46 + len + v.getUint16(p + 30, true) + v.getUint16(p + 32, true);
+  }
+  return async name => {
+    const f = files[name.toLowerCase()];
+    if (!f) return null;
+    const start = f.at + 30 + v.getUint16(f.at + 26, true) + v.getUint16(f.at + 28, true), raw = new Uint8Array(buf, start, f.size);
+    const xml = new DOMParser().parseFromString(new TextDecoder().decode(f.method ? await inflate(raw) : raw), 'application/xml');
+    if (xml.getElementsByTagName('parsererror').length) throw broken;
+    return xml;
+  };
+}
+
+/* "B7" becomes [6, 1] */
+function cellRef(r) {
+  const m = /^\$?([A-Z]+)\$?(\d+)$/.exec(r);
+  let col = 0;
+  for (const x of m[1]) col = col * 26 + x.charCodeAt(0) - 64;
+  return [+m[2] - 1, col - 1];
+}
+
+/* Drops empty rows at the end and fills gaps with ''. */
+function tidy(rows) {
+  let last = -1;
+  rows.forEach((r, i) => { if (r.some(c => c !== undefined && c !== '')) last = i });
+  rows.length = last + 1;
+  return Array.from(rows, r => Array.from(r || [], c => c ?? ''));
+}
+
+async function readXlsx(buf) {
+  const get = openZip(buf), book = await get('xl/workbook.xml'), rels = await get('xl/_rels/workbook.xml.rels');
+  if (!book || !rels) throw new Problem('This is not an Excel workbook. Save it as .xlsx and try again.');
+  const text = n => tags(n, 't').filter(t => t.parentNode.localName !== 'rPh').map(t => t.textContent).join('');
+  const sst = await get('xl/sharedStrings.xml'), strings = sst ? tags(sst, 'si').map(text) : [];
+  const target = {};
+  for (const r of tags(rels, 'Relationship')) target[r.getAttribute('Id')] = r.getAttribute('Target');
+  const pr = tags(book, 'workbookPr')[0], from1904 = pr && /^(1|true)$/.test(pr.getAttribute('date1904') || '');
+  const out = [];
+  for (const s of tags(book, 'sheet')) {
+    if ((s.getAttribute('state') || 'visible') !== 'visible') continue;
+    const id = [...s.attributes].find(a => a.localName === 'id' && a.name !== 'id');
+    let path = target[id && id.value];
+    if (!path) continue;
+    path = path.startsWith('/') ? path.slice(1) : 'xl/' + path.replace(/^\.\//, '');
+    const xml = await get(path);
+    if (!xml) continue;
+    const rows = [];
+    let ri = -1;
+    for (const r of tags(xml, 'row')) {
+      ri = r.hasAttribute('r') ? +r.getAttribute('r') - 1 : ri + 1;
+      let ci = -1;
+      const row = rows[ri] = [];
+      for (const c of tags(r, 'c')) {
+        ci = c.hasAttribute('r') ? cellRef(c.getAttribute('r'))[1] : ci + 1;
+        const type = c.getAttribute('t'), v = tags(c, 'v')[0];
+        let val = '';
+        if (type === 'inlineStr') val = clean(text(c));
+        else if (v) {
+          const q = v.textContent;
+          if (type === 's') val = clean(strings[+q]);
+          else if (type === 'str' || type === 'd') val = clean(q);
+          else if (type === 'b') val = q === '1' ? 'TRUE' : 'FALSE';
+          else if (type !== 'e' && q !== '') val = +q + (from1904 && +q > 18000 ? 1462 : 0);
+        }
+        row[ci] = val;
+      }
+    }
+    /* A merged cell keeps its value in the first cell only, so copy it across.
+       "cont" remembers which cells are lower halves, so one tall name isn't two people. */
+    const cont = new Set();
+    for (const m of tags(xml, 'mergeCell')) {
+      const [a, b] = m.getAttribute('ref').split(':').map(cellRef);
+      if (!b) continue;
+      const val = rows[a[0]] && rows[a[0]][a[1]];
+      if (val === undefined || val === '') continue;
+      for (let i = a[0]; i <= Math.min(b[0], a[0] + 2000); i++)
+        for (let j = a[1]; j <= Math.min(b[1], a[1] + 200); j++) {
+          (rows[i] = rows[i] || [])[j] = val;
+          if (i > a[0]) cont.add(i + ',' + j);
+        }
+    }
+    out.push({name: clean(s.getAttribute('name')), rows: tidy(rows), cont});
+  }
+  return out;
+}
+
+function readCsv(t) {
+  const parse = sep => {
+    const rows = [[]];
+    let cur = '', quoted = false;
+    for (let i = 0; i < t.length; i++) {
+      const c = t[i];
+      if (quoted) {
+        if (c !== '"') cur += c;
+        else if (t[i + 1] === '"') { cur += '"'; i++ }
+        else quoted = false;
+      }
+      else if (c === '"') quoted = true;
+      else if (c === sep) { rows.at(-1).push(clean(cur)); cur = '' }
+      else if (c === '\n') { rows.at(-1).push(clean(cur)); cur = ''; rows.push([]) }
+      else cur += c;
+    }
+    rows.at(-1).push(clean(cur));
+    return rows;
+  };
+  /* use whichever separator gives the clearest heading row */
+  const best = [',', '\t', ';'].map(parse).map(rows => [rows, header(rows).s]).reduce((a, b) => b[1] > a[1] ? b : a);
+  return [{name: 'CSV', rows: tidy(best[0]), cont: new Set()}];
+}
+
+function readHtml(t) {
+  const doc = new DOMParser().parseFromString(t, 'text/html');
+  const tables = [...doc.querySelectorAll('table')].filter(x => !x.querySelector('table'));
+  if (!tables.length) throw new Problem('No table was found in this file. Open it in Excel and save it as .xlsx.');
+  return tables.map((x, i) => {
+    const rows = [], cont = new Set();
+    [...x.rows].forEach((r, ri) => {
+      const row = rows[ri] = rows[ri] || [];
+      let ci = 0;
+      for (const c of r.cells) {
+        while (row[ci] !== undefined) ci++;
+        for (let a = 0; a < Math.min(c.rowSpan || 1, 500); a++)
+          for (let b = 0; b < Math.min(c.colSpan, 50); b++) {
+            (rows[ri + a] = rows[ri + a] || [])[ci + b] = clean(c.textContent);
+            if (a) cont.add(ri + a + ',' + (ci + b));
+          }
+        ci += Math.min(c.colSpan, 50);
+      }
+    });
+    return {name: 'Table ' + (i + 1), rows: tidy(rows), cont};
+  });
+}
+
+async function readFile(file) {
+  const buf = await file.arrayBuffer(), b = new Uint8Array(buf);
+  if (!b.length) throw new Problem('This file is empty.');
+  if (b[0] === 0x50 && b[1] === 0x4b) return readXlsx(buf);
+  if (b[0] === 0xd0 && b[1] === 0xcf)
+    throw new Problem('This is an older .xls file or it has a password. Open it in Excel, remove any password, and save it as .xlsx.');
+  if (b[0] === 0x25 && b[1] === 0x50)
+    throw new Problem('This is a PDF. The board needs the spreadsheet itself, as .xlsx or .csv.');
+  let t;
+  if (b[0] === 0xff && b[1] === 0xfe) t = new TextDecoder('utf-16le').decode(b);
+  else try { t = new TextDecoder('utf-8', {fatal: true}).decode(b) } catch { t = new TextDecoder('windows-1252').decode(b) }
+  t = t.replace(/^\ufeff/, '').replace(/\r\n?/g, '\n');
+  return /^\s*</.test(t) ? readHtml(t) : readCsv(t);
+}
+
+/* ==================== 2. Dates ==================== */
+/* A date is a whole number of days since 1 Jan 1970, so time zones can't shift it. */
+
+const MON = 'JANFEBMARAPRMAYJUNJULAUGSEPOCTNOVDEC';
+const monthName = m => MON[m * 3] + MON.slice(m * 3 + 1, m * 3 + 3).toLowerCase();
+
+function ymd(y, m, d) {
+  y = +y;
+  if (y < 100) y += y < 70 ? 2000 : 1900;
+  const t = new Date(Date.UTC(y, m - 1, d));
+  return t.getUTCMonth() === m - 1 && t.getUTCDate() === +d ? t / 864e5 : null;
+}
+
+function parseDate(v) {
+  if (v === '' || v === null || v === undefined) return null;
+  if (typeof v === 'number' || /^\d+(\.\d+)?$/.test(v)) {
+    const n = +v;
+    if (n > 20000 && n < 80000 || n > 2950000 && n < 2958466) return Math.floor(n) - 25569; /* Excel day number */
+    const m = /^((?:19|20)\d\d)(\d\d)(\d\d)$/.exec(String(v));
+    return m ? ymd(m[1], +m[2], m[3]) : null;
+  }
+  const s = clean(v).toUpperCase();
+  const month = x => { const i = MON.indexOf(x); return i >= 0 && i % 3 === 0 ? i / 3 + 1 : 99 };
+  let m;
+  if (m = /^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})(?!\d)/.exec(s)) return ymd(m[1], +m[2], m[3]);
+  if (m = /^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4}|\d\d)(?!\d)/.exec(s)) return ymd(m[3], +m[1], m[2]);
+  if (m = /^(\d{1,2})[- \/]?([A-Z]{3})[A-Z]*\.?[- ,\/]*(\d{4}|\d\d)(?!\d)/.exec(s)) return ymd(m[3], month(m[2]), m[1]);
+  if (m = /^([A-Z]{3})[A-Z]*\.? (\d{1,2}),? (\d{4})(?!\d)/.exec(s)) return ymd(m[3], month(m[1]), m[2]);
+  return null;
+}
+
+const D = n => new Date(n * 864e5);
+const fmt = n => String(D(n).getUTCDate()).padStart(2, '0') + ' ' + monthName(D(n).getUTCMonth()) + ' ' + D(n).getUTCFullYear();
+const iso = n => D(n).toISOString().slice(0, 10);
+const today = () => { const d = new Date(); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5 };
+function addMonths(n, k) {
+  const d = D(n), y = d.getUTCFullYear(), m = d.getUTCMonth() + k, last = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+  return Date.UTC(y, m, Math.min(d.getUTCDate(), last)) / 864e5;
+}
+const LONG_AGO = ymd(1980, 1, 1); /* 1 Jan 1900 and similar are placeholders, not dates */
+const FOREVER = ymd(2100, 1, 1);
+
+/* What a due-date cell says: {d: date}, {word: 'over' | 'ok'}, {blank} or {odd: text} */
+const SAYS_OK = /^(current|(dental )?class ?[12]|completed?|n\/?a|not (over)?due|not (required|needed|applicable)|none due|indefinite|good|immune)$|exempt|waive/i;
+const SAYS_OVER = /overdue|delinq|expired|past due|not (current|complete|done)|^due( now)?$|^(dental )?class ?[34]\b/i;
+function readDue(v) {
+  const d = parseDate(v);
+  if (d !== null) return d < LONG_AGO ? {blank: true} : {d};
+  const t = clean(v);
+  /* 0 and early Excel day numbers are placeholders too */
+  if (!t || /^([-–—.]+|none|0)$/i.test(t) || (typeof v === 'number' && v > 31 && v < 20000)) return {blank: true};
+  if (SAYS_OK.test(t)) return {word: 'ok', t};
+  if (SAYS_OVER.test(t)) return {word: 'over', t};
+  return {odd: t};
+}
+
+/* ==================== 3. Names ==================== */
+
+const RATES = 'AB|ABE|ABF|ABH|AC|AD|AE|AF|AG|AM|AME|AO|AS|AT|AV|AW|AWF|AWO|AWR|AWS|AWV|AZ|BM|BU|CE|CM|CS|CSS|CT|CTI|CTM|CTN|CTR|CTT|CU|CWT|DC|EA|EM|EMN|EN|EO|ET|ETN|ETR|ETV|FC|FCA|FT|GM|GS|GSE|GSM|HM|HT|IC|IS|IT|ITN|ITR|ITS|LN|LS|LSS|MA|MC|MM|MMA|MMN|MN|MR|MT|MU|NC|ND|OS|PR|PS|QM|RP|RS|RW|SB|SH|SO|ST|STG|STS|SW|TM|UT|YN|YNS';
+const RANK = new RegExp('^(?:(?:' + RATES + ')(?:[1-3]|C|CS|CM|SN|SA|SR|AN|AA|AR|FN|FA|FR)|SN|SA|SR|AN|AA|AR|FN|FA|FR|CN|CA|CR|HN|HA|HR|ENS|LTJG|LT|LCDR|CDR|CAPT|CWO\\d?|CMDCM|CMDCS|CMC|[EOW]-?\\d{1,2})$');
+const SUFFIX = /\s+(JR|SR|II|III|IV)$/;
+
+/* capitals only, no accents or punctuation */
+const flat = s => clean(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase()
+  .replace(/\([^)]*\)/g, ' ').replace(/['’`.]/g, '').replace(/[^A-Z0-9, -]/g, ' ').replace(/\s+/g, ' ').trim();
+
+/* the name as shown: ID numbers and empty brackets taken out */
+const showName = s => clean(clean(s).replace(/\b\d{4,}\b/g, '').replace(/[(\[]\s*[)\]]/g, '')).replace(/[ ,;-]+$/, '');
+
+/* Splits a written name into every sensible reading of it, plus any rank in front.
+   "SMITH, JOHN A" has one reading. "Smith John Allen" could be last-first or first-last. */
+function parseName(raw) {
+  /* "Doe. Jane" is a typo for "Doe, Jane" */
+  raw = clean(raw).replace(/^([\p{L}'’ -]{2,})\. ?(?=\p{L}{2}[^,]*$)/u, (m, a) => RANK.test(a.toUpperCase()) || /(^| )(st|jr|sr)$/i.test(a) ? m : a + ', ');
+  let s = flat(raw).replace(/\s*,\s*/g, ', '), rank = '', w = s.split(' ');
+  if (w.length > 1 && RANK.test(w[0])) { rank = w.shift(); s = w.join(' ') }
+  s = s.split(' ').map(x => /\d/.test(x) ? (x.endsWith(',') ? ',' : '') : x).join(' ').replace(/\s+,/g, ',').replace(/\s+/g, ' ').replace(/^[-, ]+|[-, ]+$/g, '');
+  const read = (last, rest, order, whole) => {
+    const parts = last.replace(SUFFIX, '').split(/[ -]/).filter(Boolean);
+    last = parts.join('');
+    rest = rest.filter(x => x && !/^(JR|SR|II|III|IV)$/.test(x)).map(x => x.replace(/-/g, ''));
+    return {last, parts: whole ? [last] : parts, first: rest[0] || '', mids: rest.slice(1), order};
+  };
+  if (s.includes(',')) {
+    const [last, ...rest] = s.split(',');
+    return {rank, opts: [read(last, rest.join(' ').trim().split(' '))]};
+  }
+  w = s.replace(SUFFIX, '').split(' ').filter(Boolean);
+  if (w.length < 2) return {rank, opts: [read(w[0] || '', [])]};
+  const opts = [read(w.at(-1), w.slice(0, -1), 'first'), read(w[0], w.slice(1), 'last')];
+  if (w.length > 2) opts.push(read(w.slice(1).join(' '), [w[0]], 'first', true), read(w.slice(0, 2).join(' '), w.slice(2), 'last', true));
+  if (w.length > 3) opts.push(read(w.slice(0, 3).join(' '), w.slice(3), 'last', true));
+  return {rank, opts};
+}
+
+const NICK = new Map();
+('ROBERT BOB BOBBY ROB ROBBIE BERT|WILLIAM BILL BILLY WILL WILLIE|RICHARD RICK RICKY DICK RICH|JAMES JIM JIMMY JAMIE|JOHN JACK JOHNNY|JONATHAN JON JOHN|MICHAEL MIKE MIKEY MICK|' +
+ 'JOSEPH JOE JOEY|CHARLES CHUCK CHARLIE|EDWARD ED EDDIE TED|THEODORE TED TEDDY|ANTHONY TONY|STEPHEN STEVEN STEVE|MATTHEW MATT|ANDREW DREW ANDY|DANIEL DAN DANNY|KENNETH KEN KENNY|' +
+ 'LAWRENCE LARRY|GERALD JERRY GERRY|HENRY HANK HARRY|FRANCIS FRANK FRANCISCO|FRANCISCO PACO PANCHO|JOSE PEPE|JESUS CHUY|ALEXANDER ALEX XANDER SASHA|NICHOLAS NICK NICO|TIMOTHY TIM|THOMAS TOM TOMMY|' +
+ 'ELIZABETH LIZ BETH LIZZIE ELIZA BETSY|KATHERINE KATHRYN CATHERINE KATE KATIE KATHY CATHY KAT|MARGARET MEG PEGGY MAGGIE|REBECCA BECKY BECCA|JENNIFER JEN JENNY|VICTORIA TORI VICKY|' +
+ 'SAMANTHA SAMUEL SAM SAMMY|ZACHARY ZACK ZACH|JACOB JAKE|GREGORY GREG|JEFFREY GEOFFREY JEFF|RONALD RON RONNIE|DONALD DON DONNIE|PATRICIA PATRICK PAT|ALEJANDRO ALEX|GUILLERMO MEMO')
+  .split('|').forEach((group, i) => group.split(' ').forEach(n => NICK.set(n, (NICK.get(n) || new Set()).add(i))));
+const nickname = (a, b) => { const x = NICK.get(a), y = NICK.get(b); return !!x && !!y && [...x].some(i => y.has(i)) };
+
+/* one wrong, missing, extra or swapped letter in a name of five letters or more */
+function typo(a, b) {
+  if (Math.min(a.length, b.length) < 5 || Math.abs(a.length - b.length) > 1) return false;
+  let i = 0, j = 0;
+  while (i < a.length && a[i] === b[i]) i++;
+  while (j < Math.min(a.length, b.length) - i && a[a.length - 1 - j] === b[b.length - 1 - j]) j++;
+  return Math.max(a.length, b.length) - i - j <= 1 || (a.length === b.length && a.length - i - j === 2 && a[i] === b[i + 1] && a[i + 1] === b[i]);
+}
+/* "Garcia" for "Garcia-Lopez" or "Garcialopez" */
+const halfOf = (x, y) => (x.parts.length > 1 && x.parts.some(p => p.length > 3 && p === y.last))
+  || (y.last.length > 3 && x.last.length - y.last.length > 3 && (x.last.startsWith(y.last) || x.last.endsWith(y.last)));
+
+/* How well two names agree. 3: first and last. 2: close enough to list for checking.
+   1: one side gives only a last name. 0: not the same person. */
+function score(a, b) {
+  let best = 0;
+  for (const x of a.opts) for (const y of b.opts) {
+    if (!x.last || !y.last) continue;
+    const mx = x.mids[0] || '', my = y.mids[0] || '', clash = mx && my && mx[0] !== my[0];
+    let s = 0;
+    if (x.last === y.last) {
+      if (!x.first || !y.first) s = 1;
+      else if (x.first === y.first) s = clash ? 0 : 3 + (mx && my ? .5 : 0);
+      else if (!clash && (nickname(x.first, y.first) || typo(x.first, y.first)
+        || (Math.min(x.first.length, y.first.length) > 2 && (x.first.startsWith(y.first) || y.first.startsWith(x.first)))
+        || (Math.min(x.first.length, y.first.length) === 1 && x.first[0] === y.first[0]))) s = 2;
+      else if ((x.first.length > 2 && y.mids.includes(x.first)) || (y.first.length > 2 && x.mids.includes(y.first))) s = 2; /* goes by middle name */
+    }
+    else if (x.first.length > 1 && x.first === y.first && !clash && (typo(x.last, y.last) || halfOf(x, y) || halfOf(y, x))) s = 2;
+    if (s > best) best = s;
+  }
+  return best;
+}
+const sameLast = (a, b) => a.opts.some(x => b.opts.some(y => x.last && x.last === y.last));
+
+/* Gives each MRRS person the det of their muster entry. Never picks between two possible people. */
+function match(people, muster) {
+  /* names without commas: use the whole file to tell last-first from first-last */
+  const loose = people.filter(p => p.p.opts[0].order);
+  if (loose.length > 4) {
+    const known = new Set(muster.flatMap(m => m.p.opts.map(o => o.last + '|' + o.first))), hits = {last: 0, first: 0};
+    for (const p of loose) for (const o of ['last', 'first'])
+      if (p.p.opts.some(x => x.order === o && x.first && known.has(x.last + '|' + x.first))) hits[o]++;
+    const order = hits.last > 4 * hits.first ? 'last' : hits.first > 4 * hits.last ? 'first' : '';
+    if (order) for (const p of loose) p.p = {rank: p.p.rank, opts: p.p.opts.filter(x => x.order === order)};
+  }
+  let todo = muster;
+  /* strongest matches first, so a full-name match always claims a record before a looser one */
+  for (const level of [3, 2, 1]) {
+    const pool = people.filter(p => !p.det && !p.clash), next = [];
+    const found = todo.map(m => {
+      let l = [];
+      for (const p of pool) {
+        const s = score(m.p, p.p);
+        if (s >= level && !S.block.has(p.id + '|' + m.key)) l.push([p, s]);
+      }
+      const top = Math.max(...l.map(x => x[1]));
+      l = l.filter(x => x[1] === top).map(x => x[0]);
+      if (l.length > 1 && m.rank) { const same = l.filter(p => flat(p.rank) === m.rank); if (same.length) l = same }
+      return l;
+    });
+    const claims = new Map();
+    found.forEach((l, i) => { if (l.length === 1) claims.set(l[0], (claims.get(l[0]) || []).concat(todo[i])) });
+    todo.forEach((m, i) => {
+      const p = found[i].length === 1 ? found[i][0] : null, who = p ? claims.get(p) : [];
+      const dets = [...new Set(who.map(x => x.det))];
+      if (!p || (level < 3 && who.length > 1)) next.push(m);
+      else if (dets.length > 1) p.clash = dets;
+      else { p.det = m.det; p.how = level < 3 ? m.raw : ''; p.from = m }
+    });
+    todo = next;
+  }
+  return todo;
+}
+
+/* ==================== 4. Finding columns ==================== */
+
+const R = {
+  name: /^(?!unit|command|file|report|uic|ship|provider|vaccine)([a-z']+ ){0,2}name\b|^(member|sailor|service member)$|^last(name)?,? ?first/i,
+  plainName: /^(full |member'?s? |sailor'?s? )?name\b/i,
+  last: /^last ?name$|^last$|^surname$/i, first: /^first ?name$|^first$/i, middle: /^(middle ?(name|initial)?|mi)$/i,
+  rank: /^(rank|rate|grade|paygrade|pay grade)\b/i,
+  det: /^(assigned |current )?(det|detachment)( ?(name|assign\w*|#|no\.?|number))?$/i,
+  det2: /^(section|location|site|crew|team|work ?center|division|dept|department)$/i,
+  detbox: /\bDET(ACHMENT)?S?\b[^:]*:|\bDEPT\b.*\bDETACHMENT\b/i,
+  detcell: /^(det|detachment)\b.{1,40}$|^home ?guard\b/i,
+  pha: /\bPHA\b|periodic health/i, dental: /\bdental\b|\bdent\b/i, hiv: /\bHIV\b/i, audio: /audio/i, ref: /\bref|baseline/i,
+  cls: /dental.*class|class.*dental|^class$|^dental readiness/i,
+  imm: /immuniz|vaccin|adenovirus|anthrax|cholera|hep(atitis)?[ -]*[ab]\b|twinrix|\bHPV\b|influenza|\bflu\b|\bJEV?\b|japanese|mening|\bMMR\b|measles|polio|\bIPV\b|pneumo|rabies|smallpox|tdap|tetanus|\bTD\b|typhoid|varicella|yellow fever|covid/i,
+  due: /\bdue\b|expir|\bexp\b/i, done: /\blast\b|complet|\bdone\b|perform/i, birth: /birth|\bDOB\b/i,
+  /* rows that are never a person, and rows that aren't one unless they also have a rank */
+  marking: /UNCLASSIFIED|PRIVACY ACT|OFFICIAL USE ONLY|^\W*\*{2,}/i,
+  notes: /\bCUI\b|\bPII\b|\bFOUO\b|^(grand |sub ?)?totals?\b|^page \d|^(report|generated|printed|as of|run date)\b/i,
+  empty: /^(vacant|tbd|tba|gapped?|empty|open billet|n\/?a|none)\b/i
+};
+const find = (heads, re) => heads.findIndex(c => typeof c === 'string' && re.test(c));
+
+/* The row that holds the column headings, and how sure we are. */
+function header(rows) {
+  let i = -1, s = 0;
+  rows.slice(0, 30).forEach((r, k) => {
+    const seen = new Set();
+    for (const c of r) if (typeof c === 'string' && c.length < 50)
+      for (const x of ['name', 'last', 'first', 'rank', 'det', 'pha', 'dental']) if (R[x].test(c)) seen.add(x);
+    const n = seen.size + (seen.has('name') || seen.has('last') ? 1 : 0);
+    if (n >= 2 && n > s) { s = n; i = k }
+  });
+  /* a group heading (Member | PHA | Dental) can sit right above the real one (Name | Rank | Due Date) */
+  const below = i < 0 ? [] : rows[i + 1] || [];
+  if (find(below, R.plainName) >= 0 || find(below, R.last) >= 0)
+    if (find(below, R.rank) >= 0 || find(below, R.due) >= 0) i++;
+  return {i, s};
+}
+
+/* Headings joined with a group heading above, when that is where the item is named. */
+function headOf(rows, hi) {
+  const up = rows[hi - 1] || [], grouped = new Set(up.map(clean).filter(Boolean)).size > 1;
+  const item = x => R.pha.test(x) || R.dental.test(x) || R.hiv.test(x) || R.audio.test(x) || R.imm.test(x);
+  return rows[hi].map((c, i) => grouped && clean(up[i]) && item(clean(up[i])) && !item(clean(c)) ? clean(up[i]) + ' ' + clean(c) : c);
+}
+
+const nameLike = v => typeof v === 'string' && /\p{L}{2}/u.test(v) && !/\d{2}/.test(v) && !RANK.test(flat(v)) && parseDate(v) === null && v.length < 60;
+
+function guessName(rows) {
+  let best = -1, top = 0;
+  for (let c = 0, w = Math.max(0, ...rows.map(r => r.length)); c < w; c++) {
+    let s = 0;
+    for (const r of rows) if (nameLike(r[c])) s += r[c].includes(',') ? 3 : /\s/.test(r[c]) ? 1 : .4;
+    if (s > top) { top = s; best = c }
+  }
+  return best;
+}
+
+/* A name column is one index, or [last, first, middle] when they are separate. */
+function nameParts(h) {
+  const l = find(h, R.last), f = find(h, R.first), m = find(h, R.middle);
+  return l >= 0 && f >= 0 ? (m >= 0 ? [l, f, m] : [l, f]) : null;
+}
+function nameCol(rows, hi) {
+  if (hi >= 0) {
+    const h = rows[hi], parts = nameParts(h);
+    if (parts) return parts;
+    for (const re of [R.plainName, R.name, R.last]) { const i = find(h, re); if (i >= 0) return i }
+  }
+  return guessName(rows.slice(hi + 1));
+}
+const cellName = (r, c) => Array.isArray(c)
+  ? (clean(r[c[0]]) ? clean(clean(r[c[0]]) + ', ' + clean(r[c[1]]) + ' ' + clean(r[c[2]])) : '')
+  : clean(r[c]);
+
+/* ==================== 5. What's loaded, and settings ==================== */
+
+const S = {
+  m: null, r: null, mf: '', rf: '', cfg: {},           /* the two files and how their columns are read */
+  manual: new Map(), block: new Set(),                 /* dets and non-matches chosen by hand */
+  det: '*', q: '', every: true, asof: today(),
+  view: 'overview', month: '*', agreed: false,
+  win: 30, unit: '', mark: 'CUI: contains personal medical readiness information', summary: false, sort: 'urgent', picks: {}
+};
+const KEPT = ['agreed', 'win', 'unit', 'mark', 'summary', 'sort', 'picks'];
+try {
+  const p = JSON.parse(localStorage.getItem('detboard') || '{}');
+  for (const k of KEPT) if (p[k] !== null && typeof p[k] === typeof S[k]) S[k] = p[k];
+} catch {}
+const keep = () => { try { localStorage.setItem('detboard', JSON.stringify(Object.fromEntries(KEPT.map(k => [k, S[k]])))) } catch {} };
+const picked = (kind, label, normal) => S.picks[kind + ':' + label.toLowerCase()] ?? normal;
+const remember = (kind, label, on) => { S.picks[kind + ':' + label.toLowerCase()] = on; keep() };
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many || one + 's');
+
+/* ---------- MRRS columns ---------- */
+
+const MAIN = {pha: 'PHA', dental: 'Dental', hiv: 'HIV lab', audio: 'Audiogram'};
+const REPEAT = {hiv: 24}; /* months between checks; 12 for everything else */
+
+function setupMrrs(sheet) {
+  let k = sheet;
+  if (k === undefined) {
+    let top = -1;
+    S.m.forEach((s, i) => { const x = header(s.rows).s; if (x > top) { top = x; k = i } });
+  }
+  const wrongBox = () => S.m.some(form) ? new Problem('This looks like a muster sheet. Add it to the Muster sheet box instead.') : null;
+  const rows = S.m[k].rows, hi = header(rows).i;
+  if (hi < 0) throw wrongBox() || new Problem('No column headings were found in the MRRS export. It needs a row with headings such as Name, Rank, PHA Due and Dental Due.');
+  const head = headOf(rows, hi), name = nameCol(rows, hi), items = [], imm = [];
+  head.forEach((c, i) => {
+    const label = clean(c);
+    if ([name].flat().includes(i) || !label || R.rank.test(label) || R.det.test(label) || R.birth.test(label)) return;
+    const vals = rows.slice(hi + 1).map(r => r[i]).filter(v => v !== '' && v !== undefined);
+    const dates = vals.map(parseDate).filter(d => d !== null), past = dates.filter(d => d < S.asof).length;
+    const due = R.due.test(label), done = !due && R.done.test(label), mostlyPast = dates.length > 4 && past / dates.length > .8;
+    if (R.cls.test(label) && !due && !dates.length) return;
+    if (R.imm.test(label)) {
+      if (!done && (dates.length || due)) imm.push({i, label, due, past: dates.length > 0 && past / dates.length > .6});
+      return;
+    }
+    const key = R.pha.test(label) ? 'pha' : R.dental.test(label) ? 'dental' : R.hiv.test(label) ? 'hiv' : R.audio.test(label) && !R.ref.test(label) ? 'audio' : '';
+    if ((key && (due || dates.length)) || (vals.length && dates.length / vals.length > .5))
+      items.push({i, label, head: label, key, due, last: done || (!due && !!key && mostlyPast), assumed: !due && !done && !!key, months: REPEAT[key] || 12, on: false});
+  });
+  for (const key in MAIN) {
+    const best = items.filter(x => x.key === key).sort((a, b) => b.due - a.due || a.last - b.last)[0];
+    if (best) { best.main = true; best.label = MAIN[key]; best.on = picked('item', best.label, true) }
+  }
+  const order = Object.keys(MAIN);
+  items.sort((a, b) => !!b.main - !!a.main || (a.main ? order.indexOf(a.key) - order.indexOf(b.key) : a.i - b.i));
+  /* "X" beside "X Due" is the date a shot was given. So is an unlabelled column of mostly past dates. */
+  const labelled = imm.some(x => x.due), seen = new Set();
+  for (const x of imm) {
+    const id = x.label.toLowerCase();
+    x.on = picked('imm', x.label, labelled ? x.due : !x.past) && !seen.has(id);
+    seen.add(id);
+  }
+  if (imm.length) items.splice(items.filter(x => x.main).length, 0, {i: -1, label: 'Immunizations', key: 'imm', cols: imm, on: picked('item', 'Immunizations', true)});
+  if (!items.length) throw wrongBox() || new Problem('No due-date columns were found in the MRRS export. Check that the PHA and dental due dates are included.');
+  if (!items.some(x => x.on)) items[0].on = true;
+  items.forEach((x, n) => { x.id = String(n) });
+  Object.assign(S.cfg, {
+    sheet: k, allSheets: sheet === undefined, hi, head, name, items,
+    rank: find(head, R.rank), mdet: find(head, R.det),
+    cls: head.findIndex(c => typeof c === 'string' && R.cls.test(c) && !R.due.test(c))
+  });
+  S.manual.clear(); S.block.clear();
+}
+
+/* ---------- Muster layout ---------- */
+
+/* A muster form has a "DEPT/DIV/WC/DETACHMENT:" box above a Rank and Name table.
+   Returns null for tabs that aren't forms, such as dropdown lists. */
+function form(sheet) {
+  const hi = header(sheet.rows).i;
+  for (let i = 0; i < hi; i++) {
+    const r = sheet.rows[i], j = find(r, R.detbox);
+    if (j < 0) continue;
+    const inside = clean(r[j]).replace(/^[^:]*:?/, '').trim(); /* "DETACHMENT: ALPHA" in one cell */
+    if (inside) return {hi, det: inside};
+    const next = r.slice(j + 1).find(c => clean(c) && clean(c) !== clean(r[j]));
+    return {hi, det: next === undefined || /:/.test(next) || parseDate(next) !== null ? '' : clean(next)};
+  }
+  return null;
+}
+const filled = r => [...new Set(r.map(clean).filter(Boolean))];
+const detRow = rows => rows.findIndex(r => filled(r).filter(c => R.detcell.test(c)).length > 1);
+
+function setupMuster() {
+  const c = S.cfg, sheets = S.r, heads = sheets.map(s => header(s.rows).i);
+  const withCol = re => sheets.findIndex((s, i) => heads[i] >= 0 && find(s.rows[heads[i]], re) >= 0);
+  const headings = s => s.rows.filter(r => { const f = filled(r); return f.length === 1 && R.detcell.test(f[0]) }).length;
+  c.mode = sheets.some(form) ? 'form'
+    : withCol(R.det) >= 0 ? 'column'
+    : sheets.some(s => detRow(s.rows) >= 0) ? 'side'
+    : sheets.some(s => headings(s) > (sheets.length > 1 ? 1 : 0)) ? 'heading'
+    : withCol(R.det2) >= 0 ? 'column'
+    : sheets.filter(s => guessName(s.rows) >= 0).length > 1 ? 'tab' : 'column';
+  const k = Math.max(0, withCol(R.det) >= 0 ? withCol(R.det) : withCol(R.det2));
+  c.rhi = heads[k] >= 0 ? heads[k] : sheets[k].rows.findIndex(r => filled(r).length > 1);
+  c.rhead = sheets[k].rows[Math.max(0, c.rhi)] || [];
+  c.rdet = find(c.rhead, R.det) >= 0 ? find(c.rhead, R.det) : find(c.rhead, R.det2);
+  c.rname = 'auto';
+  if (!readMuster().list.length && sheets.some((s, i) => heads[i] >= 0 && (find(s.rows[heads[i]], R.pha) >= 0 || find(s.rows[heads[i]], R.dental) >= 0)))
+    throw new Problem('This looks like an MRRS export. Add it to the MRRS export box instead.');
+  S.manual.clear(); S.block.clear();
+}
+
+/* Everyone on the muster sheet, plus the rows that couldn't be used and why. */
+function readMuster() {
+  const list = [], skipped = [], spelling = new Map(), c = S.cfg;
+  const add = (written, det, rank, sheet, row, sure) => {
+    const raw = showName(written), at = (S.r.length > 1 ? sheet.name + ' ' : '') + 'row ' + (row + 1);
+    if (!raw || R.name.test(raw)) return;
+    const skip = why => { if (sure) skipped.push({at, why, t: clean(written)}) };
+    if (!/\p{L}{2}/u.test(raw) || R.marking.test(raw)) return;
+    if (R.empty.test(raw) && !raw.includes(',')) return skip('no name filled in');
+    if (sure ? parseDate(raw) !== null || (RANK.test(flat(raw)) && !raw.includes(',')) : !nameLike(raw)) return skip('not a name');
+    det = clean(det);
+    if (!det) return skip('no det given');
+    if (/^\d{1,2}$/.test(det)) det = 'Det ' + det;
+    if (!spelling.has(det.toLowerCase())) spelling.set(det.toLowerCase(), det);
+    det = spelling.get(det.toLowerCase());
+    const p = parseName(raw);
+    list.push({raw, det, p, rank: flat(rank) || p.rank, key: det + '|' + raw});
+  };
+  if (c.mode === 'form') {
+    const forms = S.r.map(s => [s, form(s)]).filter(x => x[1]);
+    /* when the box is blank, use the tab's name, written the way the other boxes are ("Alpha 3" as "ALPHA-3") */
+    const dashed = forms.some(([s, f]) => f.det && f.det !== s.name && f.det === s.name.replace(/ /g, '-'));
+    for (const [s, f] of forms) {
+      const nc = c.rname !== 'auto' ? c.rname : nameCol(s.rows, f.hi), rk = find(s.rows[f.hi], R.rank);
+      const det = f.det || (dashed && /^\S+ \d+$/.test(s.name) ? s.name.replace(' ', '-') : s.name);
+      s.rows.forEach((r, i) => {
+        if (i <= f.hi || (!Array.isArray(nc) && s.cont.has(i + ',' + nc))) return;
+        const n = cellName(r, nc), k = clean(rk >= 0 ? r[rk] : '');
+        /* signature lines at the bottom: "Muster PO:", "Rate/Last Name" */
+        if (k.includes(':') || (!n.includes(',') && (n.includes('/') || !k))) return;
+        add(n, det, k, s, i, true);
+      });
+    }
+    return {list, skipped};
+  }
+  for (const s of S.r) {
+    const rows = s.rows, found = header(rows).i, h = found >= 0 ? found : c.mode === 'column' ? c.rhi : -1;
+    const nc = c.rname !== 'auto' ? c.rname : nameCol(rows, h), rk = h >= 0 && rows[h] ? find(rows[h], R.rank) : -1;
+    const put = (r, i, det, sure) => { if (Array.isArray(nc) || !s.cont.has(i + ',' + nc)) add(cellName(r, nc), det, rk >= 0 ? r[rk] : '', s, i, sure) };
+    if (c.mode === 'column') {
+      const d = h >= 0 && rows[h] ? rows[h].findIndex(x => clean(x) && clean(x) === clean(c.rhead[c.rdet])) : -1;
+      if (d >= 0) rows.forEach((r, i) => { if (i > h) put(r, i, r[d], true) });
+    } else if (c.mode === 'tab') {
+      rows.forEach((r, i) => { const f = filled(r); if (i > h && !(f.length === 1 && !f[0].includes(',') && rk >= 0)) put(r, i, s.name) });
+    } else if (c.mode === 'heading') {
+      let det = '';
+      rows.forEach((r, i) => {
+        const f = filled(r);
+        if (f.length === 1 && (R.detcell.test(f[0]) || (rk >= 0 && !f[0].includes(',')))) det = f[0];
+        else if (det) put(r, i, det);
+      });
+    } else {
+      let t = detRow(rows);
+      if (t < 0) t = rows.findIndex(r => filled(r).length > 1);
+      if (t < 0) continue;
+      const top = rows[t];
+      rows.forEach((r, i) => {
+        if (i <= t) return;
+        let rank = '';
+        r.forEach((v, j) => {
+          if (j && clean(top[j]) !== clean(top[j - 1])) rank = '';
+          if (RANK.test(flat(v))) rank = v;
+          else if (clean(top[j]) && !s.cont.has(i + ',' + j)) { add(v, top[j], rank, s, i); if (nameLike(v)) rank = '' }
+        });
+      });
+    }
+  }
+  return {list, skipped};
+}
+
+/* ==================== 6. Putting it together ==================== */
+
+const NONE = 'No det assigned';
+const KN = {over: 'Overdue', none: 'No date', soon: 'Due soon', ok: 'Current'};
+const KS = ['over', 'none', 'soon', 'ok']; /* worst first */
+const byDet = (a, b) => (a === NONE) - (b === NONE) || a.localeCompare(b, undefined, {numeric: true});
+const count = (l, f) => l.reduce((n, x) => n + (f(x) ? 1 : 0), 0);
+/* due today counts as overdue, the same as medical's report */
+const when = d => d <= S.asof ? 'over' : d <= S.asof + S.win ? 'soon' : 'ok';
+
+/* One person's status for one item. k is the status; t and sub are what the list shows. */
+function status(it, r, odd) {
+  const note = t => { const key = it.label + ': ' + t; odd.set(key, (odd.get(key) || 0) + 1) };
+  if (it.key === 'imm') {
+    const cols = it.cols.filter(x => x.on);
+    if (!cols.length) return {k: 'none', t: 'Not counted', sub: 'No columns chosen'};
+    let late = 0, soon = 0, unclear = 0, first = Infinity;
+    for (const x of cols) {
+      const v = readDue(r[x.i]);
+      if (v.odd) { unclear++; note(v.odd) }
+      else if (v.word === 'over') { late++; first = Math.min(first, S.asof - 1) }
+      else if (v.d !== undefined && when(v.d) !== 'ok') { when(v.d) === 'over' ? late++ : soon++; first = Math.min(first, v.d) }
+    }
+    if (late + soon) return {k: late ? 'over' : 'soon', t: late + soon + ' due', sub: !soon ? 'Overdue' : late ? late + ' overdue' : 'Due soon', first};
+    return unclear ? {k: 'none', t: 'Check MRRS', sub: 'Entry not understood'} : {k: 'ok', t: 'None due', sub: ''};
+  }
+  if (it.key === 'dental' && S.cfg.cls >= 0) {
+    const q = /^(?:class ?)?([34])\b/i.exec(clean(r[S.cfg.cls]));
+    if (q) return {k: 'over', t: 'Class ' + q[1], sub: 'Not ready'};
+  }
+  const v = readDue(r[it.i]);
+  if (v.blank) return {k: 'none', t: 'No date', sub: 'Nothing in MRRS'};
+  if (v.odd) { note(v.odd); return {k: 'none', t: v.odd, sub: 'Not a date'} }
+  if (v.word) return {k: v.word, t: v.t, sub: /class/i.test(v.t) && v.word === 'over' ? 'Not ready' : KN[v.word] === v.t ? '' : KN[v.word]};
+  const d = it.last ? addMonths(v.d, it.months) : v.d, k = when(d), n = d - S.asof;
+  return {k, d, first: d, t: d > FOREVER ? 'No expiry' : fmt(d), sub: k === 'ok' ? 'Current' : k === 'soon' ? 'Due in ' + plural(n, 'day') : n ? plural(-n, 'day') + ' overdue' : 'Due today'};
+}
+
+/* Everyone in the MRRS export. */
+function readPeople(items) {
+  const c = S.cfg, people = [], skipped = [], odd = new Map(), across = new Map();
+  const fill = (p, q) => { p.st = p.st.map((x, i) => x.k === 'none' ? q[i] : x) };
+  S.m.forEach((s, k) => {
+    if (k !== c.sheet && !c.allSheets) return;
+    let hi = c.hi, at = c.head.map((_, i) => i);
+    if (k !== c.sheet) { /* another tab counts when it has the same headings */
+      hi = header(s.rows).i;
+      if (hi < 0) return;
+      const h = headOf(s.rows, hi).map(clean);
+      at = c.head.map(x => clean(x) ? h.indexOf(clean(x)) : -1);
+      if ([c.name].flat().some(i => at[i] < 0) || items.every(it => !(at[it.i] >= 0))) return;
+    }
+    const exact = new Set(), nameAt = Array.isArray(c.name) ? -1 : at[c.name];
+    let prev = null;
+    s.rows.forEach((row, i) => {
+      if (i <= hi) return;
+      const some = filled(row);
+      if (!some.length) return;
+      const r = at.map(j => j < 0 ? '' : row[j] ?? ''), full = cellName(r, c.name), raw = showName(full);
+      const skip = why => { skipped.push({at: (S.m.length > 1 ? s.name + ' ' : '') + 'row ' + (i + 1), why, t: full || some[0]}) };
+      if (prev && s.cont.has(i + ',' + nameAt)) return fill(prev, items.map(it => status(it, r, odd)));
+      if (!/\p{L}{2}/u.test(raw)) return skip('no name');
+      if (R.marking.test(full)) return skip('marking');
+      if (clean(full) === cellName(c.head, c.name)) return; /* headings repeated down the sheet */
+      const p = parseName(raw), rank = clean(c.rank >= 0 ? r[c.rank] : '') || p.rank;
+      const real = RANK.test(flat(rank)) || (c.rank < 0 && items.some(it => it.i >= 0 && parseDate(r[it.i]) !== null));
+      if (!real && R.notes.test(full)) return skip('note or total');
+      if (!real && some.length === 1 && !raw.includes(',')) return skip('only one cell filled in');
+      if (!p.opts[0].last) return skip('no name');
+      const same = row.map(clean).join('|');
+      if (exact.has(same)) return skip('exact repeat of another row');
+      exact.add(same);
+      const st = items.map(it => status(it, r, odd)), id = flat(raw) + '|' + flat(rank), twin = across.get(id);
+      if (twin && twin.k !== k) { fill(twin.p, st); return } /* same person on two tabs */
+      prev = {id: k + ':' + i, raw, p, rank, det: '', how: '', st, own: c.mdet >= 0 ? clean(r[c.mdet]) : ''};
+      people.push(prev);
+      if (!twin) across.set(id, {p: prev, k});
+    });
+  });
+  return {people, skipped, odd};
+}
+
+function build() {
+  const muster = S.r ? readMuster() : {list: [], skipped: []};
+  const items = S.m ? S.cfg.items.filter(x => x.on) : [];
+  const {people, skipped, odd} = S.m ? readPeople(items) : {people: [], skipped: [], odd: new Map()};
+  let left = muster.list;
+  if (S.m && S.r) {
+    /* choices made by hand come first, so nothing else can claim those people */
+    for (const p of people) {
+      const m = S.manual.get(p.id);
+      if (!m) continue;
+      p.det = m.det; p.hand = true;
+      const i = m.key ? left.findIndex(x => x.key === m.key) : -1;
+      if (i >= 0) left = left.filter((_, j) => j !== i);
+    }
+    left = match(people, left);
+  } else if (!S.r) for (const p of people) p.det = p.own;
+  for (const p of people) p.k = KS.find(k => p.st.some(s => s.k === k)) || 'ok';
+  const dets = [...new Set([...muster.list, ...people].map(x => x.det).filter(Boolean))].sort(byDet);
+  return {people, items, dets, left, skipped, odd, muster: muster.list, mskipped: muster.skipped};
+}
+
+let V; /* what's on screen, from build() */
+
+/* ==================== 7. Drawing the page ==================== */
+
+const ready = l => count(l, p => p.k === 'soon' || p.k === 'ok');
+const pct = l => l.length ? (ready(l) === l.length ? 100 : Math.min(99, Math.round(ready(l) / l.length * 100))) + '%' : '–';
+const legend = () => KS.map(k => `<span><i class="k-${k}"></i>${KN[k]}</span>`).join('');
+const inDet = d => V.people.filter(p => (p.det || NONE) === d);
+const missing = d => V.left.filter(m => m.det === d); /* on the muster, not in MRRS */
+const allDets = () => V.people.some(p => !p.det) ? [...V.dets, NONE] : V.dets;
+
+/* redraws without losing the keyboard position */
+function redraw(draw) {
+  const a = document.activeElement, d = a && a.dataset ? Object.entries(a.dataset)[0] : null;
+  const attr = d && '[data-' + d[0].replace(/[A-Z]/g, x => '-' + x.toLowerCase()) + '="' + CSS.escape(d[1]) + '"]';
+  draw();
+  if (a && !a.isConnected && attr) document.querySelector(a.tagName + attr)?.focus({preventScroll: true});
+}
+
+function boardHtml(click) {
+  const many = V.items.length > 2, gone = S.r && V.left.length;
+  const bar = l => '<div class="bar" role="img" aria-label="' + KS.map(k => KN[k] + ' ' + count(l, p => p.k === k)).join(', ') + '">' + KS.map(k => {
+    const n = count(l, p => p.k === k);
+    return n ? `<i class="k-${k}" style="flex:${n}" title="${KN[k]}: ${plural(n, 'person', 'people')}"></i>` : '';
+  }).join('') + '</div>';
+  const num = x => `<td class="n${x ? '' : ' zero'}">${x}</td>`;
+  const row = (d, l, m, total) => {
+    const open = total ? '<tr class="tot">' : click ? `<tr data-det="${esc(d)}">` : '<tr>';
+    return open + `<td class="det">${total || !click ? esc(d) : `<button class="link" data-go="${esc(d)}">${esc(d)}</button>`}</td>${num(l.length)}${gone ? num(m) : ''}
+      <td class="n pct">${pct(l)}</td><td>${bar(l)}</td>${V.items.map((it, i) => {
+      const o = count(l, p => p.st[i].k === 'over'), s = count(l, p => p.st[i].k === 'soon'), n = count(l, p => p.st[i].k === 'none');
+      return (many ? [o + n, s] : [o, s, n]).map(num).join('');
+    }).join('')}</tr>`;
+  };
+  const th = (t, cls = '') => `<th rowspan="2" class="${cls}">${t}</th>`;
+  return `<thead><tr>${th('Det')}${th('In MRRS', 'n')}${gone ? th('Not in<br>MRRS', 'n') : ''}${th('In date', 'n')}${th('Status')}${V.items.map(i => `<th class="mid" colspan="${many ? 2 : 3}">${esc(i.label)}</th>`).join('')}</tr>
+    <tr>${V.items.map(() => many ? '<th class="n">Not in<br>date</th><th class="n">Soon</th>' : '<th class="n">Overdue</th><th class="n">Soon</th><th class="n">No date</th>').join('')}</tr></thead>
+    <tbody>${allDets().map(d => row(d, inDet(d), missing(d).length)).join('')}${row('Everyone', V.people, V.left.length, true)}</tbody>`;
+}
+
+/* ---------- the name list ---------- */
+
+const urgency = p => Math.min(...p.st.map(s => s.k === 'over' ? s.first ?? -1e6 : s.k === 'none' ? 1e6 : s.first ?? 1e7));
+function entries(d) {
+  const q = flat(S.q), keepIt = x => !q || flat(x.raw).includes(q);
+  const people = inDet(d).filter(p => (S.every || p.k !== 'ok') && keepIt(p));
+  const others = S.every || !S.m ? missing(d).filter(keepIt) : [];
+  const abc = (a, b) => a.raw.localeCompare(b.raw, undefined, {sensitivity: 'base'});
+  if (S.sort === 'name') return [...people, ...others].sort(abc);
+  return [...people.sort((a, b) => KS.indexOf(a.k) - KS.indexOf(b.k) || (a.k === 'ok' ? 0 : urgency(a) - urgency(b)) || abc(a, b)), ...others];
+}
+const cell = s => `<td><span class="tag"><i class="k-${s.k}"></i><b>${esc(s.t)}</b>${s.sub ? `<small>${esc(s.sub)}</small>` : ''}</span></td>`;
+const rowsHtml = l => l.map(x => `<tr><td class="name">${esc(x.raw)}</td><td>${esc(x.rank)}</td><td class="d">${esc(x.det || (x.clash ? x.clash.join(' or ') + ', needs your pick' : NONE))}</td>${
+  x.st ? x.st.map(cell).join('') : S.m ? `<td colspan="${V.items.length}"><span class="tag"><i class="k-none"></i><b>Not found in MRRS</b></span></td>` : ''}</tr>`).join('');
+const thead = (top = '') => `<thead>${top}<tr><th>Name</th><th>Rank</th><th>Det</th>${V.items.map(i => `<th>${esc(i.label)}${i.key === 'imm' ? '' : ' due'}</th>`).join('')}</tr></thead>`;
+const NOBODY = 'No one here is overdue, due soon or missing a date.';
+
+function renderList() {
+  const shown = allDets().map(d => [d, entries(d)]), total = shown.reduce((n, x) => n + x[1].length, 0);
+  const opt = (d, label, n) => `<option value="${esc(d)}"${S.det === d ? ' selected' : ''}>${esc(label)} (${n})</option>`;
+  $('tabs').innerHTML = opt('*', 'All dets', total) + shown.map(([d, l]) => opt(d, d, l.length)).join('');
+  $('navNames').textContent = `Names (${V.people.length + V.left.length})`;
+  const here = S.det === '*' ? total : entries(S.det).length;
+  $('ltitle').textContent = `${plural(here, 'name')}${S.det === '*' ? '' : ' in ' + S.det}${S.m && !S.every ? ', only people due' : ''}${S.q ? `, matching "${S.q}"` : ''}`;
+  const groups = shown.filter(x => (S.det === '*' || x[0] === S.det) && x[1].length);
+  $('list').innerHTML = groups.length
+    ? `<div class="scroll${V.items.length < 6 ? ' roomy' : ''}" tabindex="0" role="region" aria-label="Names"><table>${thead()}<tbody>${groups.map(([d, l]) => (S.det === '*' ? `<tr class="gh"><td colspan="${3 + V.items.length}">${esc(d)}</td></tr>` : '') + rowsHtml(l)).join('')}</tbody></table></div>`
+    : `<div class="empty">${S.q ? 'No one on this list matches that name.' : NOBODY}</div>`;
+}
+
+/* ---------- the month chart ---------- */
+
+function renderMonths() {
+  const dated = V.items.map((it, i) => ({it, i})).filter(x => x.it.key !== 'imm').slice(0, 8);
+  $('monthsBox').hidden = !S.m || !dated.length;
+  if ($('monthsBox').hidden) return;
+  /* an item keeps its colour when others are ticked or unticked */
+  const slots = S.cfg.items.filter(x => x.key !== 'imm'), color = it => `var(--s${slots.indexOf(it) % 8 + 1})`;
+  const people = S.month === '*' ? V.people : inDet(S.month), y = D(S.asof).getUTCFullYear(), m0 = D(S.asof).getUTCMonth(), months = [];
+  for (let k = 0; k < 7; k++) {
+    const from = Date.UTC(y, m0 + k, 1) / 864e5, to = Date.UTC(y, m0 + k + 1, 1) / 864e5, m = (m0 + k) % 12;
+    months.push({label: monthName(m) + (k === 0 || m === 0 ? ' ' + D(from).getUTCFullYear() : ''), n: dated.map(({i}) => count(people, p => p.st[i].d >= Math.max(from, S.asof) && p.st[i].d < to))});
+  }
+  const max = Math.max(1, ...months.flatMap(x => x.n));
+  $('mdet').innerHTML = ['*', ...allDets()].map(d => `<option value="${esc(d)}"${S.month === d ? ' selected' : ''}>${esc(d === '*' ? 'All dets' : d)}</option>`).join('');
+  $('mlegend').innerHTML = dated.map(({it}) => `<span><i style="background:${color(it)}"></i>${esc(it.label)}</span>`).join('');
+  $('months').innerHTML = months.map(x => `<div class="month"><div class="cols">${x.n.map((n, j) => `<div title="${esc(dated[j].it.label)}, ${x.label}: ${n}">${n || ''}<i style="height:${n / max * 82}%;background:${color(dated[j].it)}"></i></div>`).join('')}</div>${x.label}</div>`).join('');
+}
+
+/* ---------- things to check ---------- */
+
+/* Counts and shapes only: letters become X, digits become 9. */
+const mask = s => clean(s).replace(/\p{L}/gu, 'X').replace(/\d/g, '9').slice(0, 45);
+function report() {
+  const c = S.cfg, un = V.people.filter(p => !p.det), imm = c.items.find(x => x.key === 'imm'), j = V.items.indexOf(imm);
+  const tally = l => { const m = new Map(); l.forEach(x => m.set(x, (m.get(x) || 0) + 1)); return [...m].sort((a, b) => b[1] - a[1]).slice(0, 12).map(([k, n]) => '  ' + n + ' x ' + k) };
+  const shape = x => mask(x.rank) + ' / ' + mask(x.raw).replace(/X+/g, 'X');
+  return [
+    'MRRS sheets: ' + S.m.length + ', heading row ' + (c.hi + 1) + ', rows ' + S.m.map(s => s.rows.length).join('/'),
+    'MRRS headings: ' + c.head.map(clean).filter(x => x && x.length < 40 && !R.imm.test(x)).join(' | '),
+    'Name column: ' + cellName(c.head, c.name) + '; rank column: ' + (c.rank < 0 ? 'none' : clean(c.head[c.rank])),
+    'Items: ' + c.items.filter(x => x.key !== 'imm').map(x => x.label + (x.on ? '' : ' (off)') + (x.last ? ' (date done)' : '') + (x.assumed ? ' (heading unclear)' : '')).join(', '),
+    ...(imm ? ['Immunization columns counted: ' + count(imm.cols, x => x.on) + ' of ' + imm.cols.length] : []),
+    ...(j < 0 ? [] : ['People by immunizations due:', ...tally(V.people.map(p => p.st[j].k === 'ok' ? 'none' : p.st[j].t))]),
+    'MRRS people ' + V.people.length + ', with a det ' + (V.people.length - un.length) + ', without ' + un.length + ', in two dets ' + count(un, p => p.clash),
+    'Muster layout: ' + c.mode + ', names ' + V.muster.length + ', dets ' + new Set(V.muster.map(m => m.det)).size + ', not in MRRS ' + V.left.length,
+    'Without a det, but the last name is on the muster: ' + count(un, p => V.muster.some(m => sameLast(m.p, p.p))),
+    'How MRRS names without a det are written:', ...tally(un.map(shape)),
+    'How muster names not in MRRS are written:', ...tally(V.left.map(shape)),
+    'Rows skipped, MRRS:', ...tally(V.skipped.map(x => x.why)),
+    'Rows skipped, muster:', ...tally(V.mskipped.map(x => x.why)),
+    /* repeated entries only, so a stray name can't end up here */
+    'Entries not understood:', ...[...V.odd].filter(x => x[1] > 2).map(([t, n]) => '  ' + n + ' x ' + t)
+  ].join('\n');
+}
+
+function renderReview() {
+  const box = $('review'), open = new Set([...box.querySelectorAll('details[open]')].map(d => d.dataset.k)), known = box.querySelector('details');
+  const un = V.people.filter(p => !p.det), loose = V.people.filter(p => p.how), hand = V.people.filter(p => p.hand);
+  const fold = (k, title, body, start) => `<details data-k="${k}"${(known ? open.has(k) : start) ? ' open' : ''}><summary>${title}</summary><div class="in">${body}</div></details>`;
+  let h = '', todo = [];
+  if (S.r && un.length) {
+    todo.push(plural(un.length, 'person has', 'people have') + ' no det');
+    h += fold('un', plural(un.length, 'person is', 'people are') + ' in MRRS without a det',
+      `<p class="soft" style="margin:0 0 4px">Their name isn't on the muster sheet, or it could be more than one person. They stay on the list under "${NONE}" until you choose.</p><table><tbody>${un.map(p => {
+        const near = p.clash ? [] : V.left.filter(m => sameLast(m.p, p.p)).sort((a, b) => (flat(p.rank) === b.rank) - (flat(p.rank) === a.rank)).slice(0, 4);
+        return `<tr><td class="name">${esc(p.rank)} ${esc(p.raw)}${p.clash ? `<div class="soft">On the muster in ${esc(p.clash.join(' and '))}</div>` : ''}</td><td><div class="row"><select data-assign="${p.id}" aria-label="Det for ${esc(p.raw)}"><option value="">Choose a det</option>${V.dets.map(d => `<option>${esc(d)}</option>`).join('')}</select>${
+          (p.clash || []).map(d => `<button class="btn small" data-det-for="${p.id}" data-to="${esc(d)}">${esc(d)}</button>`).join('')}${
+          near.map(m => `<button class="btn small" data-same="${p.id}" data-m="${esc(m.key)}">Same as ${esc(m.rank)} ${esc(m.raw)}, ${esc(m.det)}</button>`).join('')}</div></td></tr>`;
+      }).join('')}</tbody></table>`, un.length < 9);
+  }
+  if (loose.length) {
+    todo.push(plural(loose.length, 'match', 'matches') + ' to double-check');
+    h += fold('loose', plural(loose.length, 'match', 'matches') + ' to double-check',
+      `<p class="soft" style="margin:0">The names are close but not identical.</p><ul>${loose.map(p => `<li>${esc(p.how)} (${esc(p.det)}) matched to ${esc(p.raw)} <button class="link" data-split="${p.id}" data-m="${esc(p.from.key)}">Not the same person</button></li>`).join('')}</ul>`);
+  }
+  if (hand.length) h += fold('hand', plural(hand.length, 'det') + ' chosen by you',
+    `<ul>${hand.map(p => `<li>${esc(p.raw)}: ${esc(p.det)} <button class="link" data-undo="${p.id}">Undo</button></li>`).join('')}</ul>`);
+  if (S.m && V.left.length) h += fold('left', plural(V.left.length, 'name') + ' on the muster sheet not found in MRRS',
+    `<p class="soft" style="margin:0">They're on the list above, but not in the percentages, because there are no dates for them.</p><ul class="two">${V.left.map(m => `<li>${esc(m.raw)}, ${esc(m.det)}</li>`).join('')}</ul>`);
+
+  /* readings of the MRRS file that a person should confirm */
+  const facts = [];
+  if (S.m) {
+    for (const it of V.items) if (it.assumed) facts.push(`The heading "${esc(it.head)}" doesn't say whether it's a due date. ${it.last ? `Most of its dates are in the past, so the board treats them as the date last done, due again ${it.months} months later.` : 'The board treats it as the due date.'} You can change this in Settings.`);
+    V.items.forEach((it, i) => {
+      const n = count(V.people, p => p.st[i].k === 'none');
+      if (it.key !== 'imm' && n > V.people.length / 4) facts.push(`${esc(it.label)} has no date for ${n} of ${plural(V.people.length, 'person', 'people')}, and that counts as not in date. If it isn't required for everyone, ask medical or untick it.`);
+      if (it.key === 'imm' && !it.cols.some(x => x.on)) facts.push('Immunizations aren\'t counted, because none of the columns look like due dates. Tick the right ones in Settings.');
+    });
+    if (V.odd.size) facts.push(`${V.odd.size === 1 ? 'One entry wasn\'t' : 'Some entries weren\'t'} understood and count as "No date": ${[...V.odd].slice(0, 8).map(([t, n]) => esc(t.slice(0, 60)) + ' (' + n + ')').join('; ')}.`);
+  }
+  if (facts.length) { todo.push(plural(facts.length, 'question') + ' about the MRRS file'); h += fold('facts', plural(facts.length, 'question') + ' about the MRRS file', `<ul>${facts.map(x => `<li>${x}</li>`).join('')}</ul>`, true) }
+  if (V.mskipped.length) todo.push(plural(V.mskipped.length, 'muster row') + ' not used');
+  for (const [k, l, file] of [['skipR', V.mskipped, 'muster'], ['skipM', V.skipped, 'MRRS']])
+    if (l.length) h += fold(k, plural(l.length, file + ' row') + ' not used', `<ul>${l.map(x => `<li>${esc(x.at)}: ${esc(x.t.slice(0, 80))} (${x.why})</li>`).join('')}</ul>`, k === 'skipR');
+  if (S.m && S.r) {
+    h = `<p style="margin:0 0 14px">MRRS has ${plural(V.people.length, 'person', 'people')}: ${V.people.length - un.length} with a det, ${un.length} without. The muster sheet has ${plural(V.muster.length, 'name')}: ${V.left.length} not found in MRRS.</p>` + h;
+    h += fold('report', 'Report a problem without sharing names', `<p class="soft" style="margin:0 0 8px">Every letter of every name is replaced with X. Read it over before you share it.</p><textarea id="report" readonly rows="14" aria-label="Report without names">${esc(report())}</textarea><p style="margin:8px 0 0"><button class="btn small" id="copy">Copy</button></p>`);
+  }
+  box.innerHTML = h || '<p class="soft">Nothing to check.</p>';
+  const n = (S.r ? un.length : 0) + loose.length + facts.length + V.mskipped.length;
+  $('navChecks').textContent = n ? `Checks (${n})` : 'Checks';
+  if (S.m && !S.r && !V.dets.length) todo.unshift('Add your muster sheet to split these people by det');
+  if (S.r && !V.muster.length) todo = ['No dets were found in the muster sheet. Open Settings and choose how it lists them'];
+  todo = todo.map((x, i) => i ? x[0].toLowerCase() + x.slice(1) : x);
+  $('todo').dataset.any = todo.length ? 1 : '';
+  $('todo').innerHTML = todo.map(esc).join(', ') + '. ' + (h ? '<button class="link" id="jump">Review</button>' : '');
+  go(S.view);
+}
+
+/* shows one section: overview, names, checks or settings */
+function go(view) {
+  if (view === 'overview' && !S.m) view = 'names';
+  S.view = view;
+  for (const x of document.querySelectorAll('[data-panel]')) x.hidden = x.dataset.panel !== view;
+  for (const x of $('nav').children) x.dataset.view === view ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current');
+  $('todo').hidden = view === 'checks' || !$('todo').dataset.any;
+}
+
+function render() {
+  V = build();
+  for (const x of document.querySelectorAll('.mrrs')) x.hidden = !S.m;
+  for (const k of ['det', 'month']) if (S[k] !== '*' && !allDets().includes(S[k])) S[k] = '*';
+  go(S.view);
+  const chosen = $('printDet').value;
+  $('printDet').innerHTML = '<option value="*">All dets, one by one</option>' + allDets().map(d => `<option value="${esc(d)}"${d === chosen ? ' selected' : ''}>${esc(d)}</option>`).join('');
+  $('title').textContent = S.unit ? S.unit + ' readiness' : 'Det Readiness Board';
+  const n = V.people.length, ok = ready(V.people), late = count(V.people, p => p.k === 'over'), none = n - ok - late;
+  $('lead').textContent = !S.m ? `${plural(V.muster.length, 'name')} in ${plural(V.dets.length, 'det')} on the muster sheet.`
+    : !n ? 'No people were found in the MRRS export.'
+    : ok === n ? `All ${n} people are in date.`
+    : `${ok} of ${plural(n, 'person', 'people')} ${ok === 1 ? 'is' : 'are'} in date.${late ? ` ${plural(late, 'is', 'are')} overdue.` : ''}${none ? ` ${plural(none, 'is', 'are')} missing a date.` : ''}`;
+  $('sub').textContent = S.m ? `In date means nothing overdue and no missing dates, as of ${fmt(S.asof)}. Choose a det to see its people.` : 'Add the MRRS export to see due dates next to each name.';
+  $('legend').innerHTML = legend();
+  if (S.m) { $('board').innerHTML = boardHtml(true); $('board').classList.toggle('many', V.items.length > 2) }
+  renderReview();
+  renderMonths();
+  renderList();
+}
+
+/* ==================== 8. Printing ==================== */
+
+/* one det per sheet of paper. A search only narrows "Print this list", never the main Print button. */
+function fillPrint(which, search = '') {
+  const typed = S.q;
+  S.q = search;
+  try { drawPrint(which) } finally { S.q = typed }
+}
+function drawPrint(which) {
+  if (!V) { $('print').textContent = 'Nothing is loaded yet.'; return }
+  const mark = S.mark ? `<div class="mark">${esc(S.mark)}</div>` : '', wide = V.items.length > 2;
+  const asof = (S.unit ? esc(S.unit) + ', ' : '') + 'as of ' + fmt(S.asof), window_ = `, due soon means within ${plural(S.win, 'day')}`;
+  const summary = which === '*' && S.m && S.summary ? `<div class="sheet">${mark}<h2>Readiness by det</h2><p class="meta">${asof}${window_}</p><div class="legend" style="margin-bottom:8pt">${legend()}</div><table class="sum${wide ? ' many' : ''}">${boardHtml(false)}</table></div>` : '';
+  const pages = allDets().filter(d => which === '*' || d === which).map(d => {
+    const l = entries(d), people = inDet(d);
+    if (S.q && !l.length) return '';
+    const title = `<div class="hd"><h2>${esc(d)} ${S.m && !S.every ? 'hit list' : 'names'}</h2>
+      <p class="meta">${asof}${S.m ? `${window_}. ${ready(people)} of ${people.length} in date (${pct(people)})` : ''}.${S.q ? ` Showing only names that match "${esc(S.q)}".` : ''}</p>${S.m ? `<div class="legend">${legend()}</div>` : ''}</div>`;
+    /* the marking and det name sit in the table heading, so they repeat on every page */
+    return `<div class="sheet list${l.length > 60 ? ' small' : ''}">${l.length
+      ? `<table>${thead(`<tr><th class="top" colspan="${3 + V.items.length}">${mark}${title}</th></tr>`)}<tbody>${rowsHtml(l)}</tbody></table>`
+      : mark + title + `<p>${NOBODY}</p>`}</div>`;
+  });
+  $('print').innerHTML = summary + pages.join('');
+}
+let printing = null, printSearch = '', tabTitle = document.title;
+function doPrint(which, search = '') { printing = which; printSearch = search; fillPrint(which, search); window.print() }
+/* also covers Ctrl+P, and names the saved PDF */
+addEventListener('beforeprint', () => { printing === null ? fillPrint(S.det, S.q) : fillPrint(printing, printSearch); document.title = ((S.unit || 'Det') + ' readiness ' + (V ? iso(S.asof) : '')).trim() });
+addEventListener('afterprint', () => { printing = null; document.title = tabTitle; $('print').textContent = '' });
+
+/* ==================== 9. Controls ==================== */
+
+function drawSetup() {
+  const c = S.cfg, h = c.head || [];
+  const opt = (v, l, now) => `<option value="${esc(v)}"${String(v) === String(now) ? ' selected' : ''}>${esc(l)}</option>`;
+  const cols = (heads, now) => heads.map((x, i) => clean(x) ? opt(i, clean(x), now) : '').join('');
+  const parts = nameParts(h), imm = (c.items || []).find(x => x.key === 'imm');
+  let out = '';
+  if (S.r) out += `<h3>Muster sheet</h3>
+    <label class="f">How dets are listed<select data-c="mode">${[['form', 'DETACHMENT box on each tab'], ['column', 'A det column'], ['tab', 'One tab per det'], ['heading', 'Det headings above names'], ['side', 'Dets side by side']].map(x => opt(...x, c.mode)).join('')}</select></label>
+    ${c.mode === 'column' ? `<label class="f">Det column<select data-c="rdet">${opt(-1, 'Choose a column', c.rdet)}${cols(c.rhead, c.rdet)}</select></label>` : ''}
+    ${c.mode === 'column' ? `<label class="f">Name column<select data-c="rname">${opt('auto', 'Find it for me', c.rname)}${cols(c.rhead, c.rname)}</select></label>` : ''}`;
+  if (S.m) out += `<h3>MRRS export</h3>
+    ${S.m.length > 1 ? `<label class="f">Sheet<select data-c="sheet">${opt('all', 'All sheets with the same headings', c.allSheets ? 'all' : '')}${S.m.map((s, i) => opt(i, s.name, c.allSheets ? 'all' : c.sheet)).join('')}</select></label>` : ''}
+    <label class="f">Name<select data-c="name">${parts ? opt(parts.join(), parts.map(i => clean(h[i])).join(' + '), String(c.name)) : ''}${cols(h, c.name)}</select></label>
+    <label class="f">Rank<select data-c="rank">${opt(-1, 'Not in this file', c.rank)}${cols(h, c.rank)}</select></label>
+    ${c.items.filter(x => x.on && x.key !== 'imm').map(x => `<label class="f">${esc(x.label)} column holds<select data-last="${x.id}">${opt(0, 'The due date', +x.last)}${opt(1, `Date last done (due ${x.months} months later)`, +x.last)}</select></label>`).join('')}`;
+  if (S.m && imm) out += `<h3>Immunization columns to count</h3><p class="soft wide">Untick any that medical doesn't require for your people. These names appear only here, never on lists or printouts.</p>
+    <div class="checks wide">${imm.cols.map((x, i) => `<label><input type="checkbox" data-imm="${i}"${x.on ? ' checked' : ''}>${esc(x.label)}</label>`).join('')}</div>`;
+  out += `<h3>Print details</h3><label class="f">Unit name<input type="text" data-p="unit" value="${esc(S.unit)}" placeholder="Shown on printed pages" autocomplete="off"></label>
+    <label class="f">Marking at the top of each page<input type="text" data-p="mark" value="${esc(S.mark)}" autocomplete="off"></label>
+    <label class="c" style="align-self:end;min-height:32px"><input type="checkbox" data-sum="1"${S.summary ? ' checked' : ''}>Start with a summary page when printing all dets</label>`;
+  $('map').innerHTML = out;
+  $('items').innerHTML = (c.items || []).map(x => `<label><input type="checkbox" data-item="${x.id}"${x.on ? ' checked' : ''}>${esc(x.label)}${x.key === 'imm' && x.cols.some(y => !y.on) ? ` (${count(x.cols, y => y.on)} of ${x.cols.length} columns)` : ''}</label>`).join('');
+}
+
+const PROMPT = {m: 'Names, ranks and due dates. Drop the file here.', r: 'Names and which det they are in. Drop the file here.'};
+function show() {
+  const on = !!(S.m || S.r);
+  $('app').hidden = $('actions').hidden = !on;
+  $('load').classList.toggle('compact', on);
+  $('pickM').textContent = S.m ? 'Replace' : 'Choose file';
+  $('pickR').textContent = S.r ? 'Replace' : 'Choose file';
+  $('slotM').classList.toggle('done', !!S.m);
+  $('slotR').classList.toggle('done', !!S.r);
+  if (on) { $('asof').value = iso(S.asof); $('win').value = S.win; redraw(() => { drawSetup(); render() }) }
+  $('infoM').textContent = S.m ? `${S.mf}. Found ${plural(V.people.length, 'person', 'people')}.` : PROMPT.m;
+  $('infoR').textContent = S.r ? `${S.rf}. Found ${plural(V.muster.length, 'name')} in ${plural(new Set(V.muster.map(m => m.det)).size, 'det')}.` : PROMPT.r;
+}
+function fail(e, file) {
+  $('err').hidden = !e;
+  $('err').textContent = e ? (file ? file + ': ' : '') + (e instanceof Problem ? e.message : 'This file couldn\'t be read. Open it in Excel, save it as .xlsx, and try again.') : '';
+}
+
+async function take(which, file) {
+  if (!file) return;
+  fail();
+  $(which === 'm' ? 'infoM' : 'infoR').textContent = 'Reading ' + file.name;
+  let sheets;
+  try {
+    sheets = (await readFile(file)).filter(s => s.rows.length);
+    if (!sheets.length) throw new Problem('This file has no data in it.');
+  } catch (e) { show(); fail(e, file.name); return }
+  use(which, sheets, file.name);
+}
+function use(which, sheets, name) {
+  const before = {m: S.m, r: S.r, mf: S.mf, rf: S.rf, cfg: {...S.cfg}, manual: new Map(S.manual), block: new Set(S.block)};
+  try {
+    if (which === 'm') { S.m = sheets; S.mf = name; setupMrrs(); S.view = 'overview' } else { S.r = sheets; S.rf = name; setupMuster() }
+    show();
+  } catch (e) { Object.assign(S, before); show(); fail(e, name) }
+}
+
+for (const [k, slot, input] of [['m', 'slotM', 'fileM'], ['r', 'slotR', 'fileR']]) {
+  $(input).onchange = e => { take(k, e.target.files[0]); e.target.value = '' };
+  $(slot).ondragover = e => { e.preventDefault(); $(slot).classList.add('over') };
+  $(slot).ondragleave = () => $(slot).classList.remove('over');
+  $(slot).ondrop = e => { e.preventDefault(); $(slot).classList.remove('over'); take(k, e.dataTransfer.files[0]) };
+}
+/* a file dropped outside the boxes must not replace the page */
+addEventListener('dragover', e => e.preventDefault());
+addEventListener('drop', e => e.preventDefault());
+
+$('map').onchange = e => {
+  const t = e.target, c = S.cfg, d = t.dataset;
+  if (d.sum) { S.summary = t.checked; return keep() }
+  if (d.p) { S[d.p] = t.value; keep(); return render() }
+  if (d.imm) { const x = c.items.find(x => x.key === 'imm').cols[+d.imm]; x.on = t.checked; remember('imm', x.label, x.on) }
+  else if (d.last) { const x = c.items.find(x => x.id === d.last); x.last = t.value === '1'; x.assumed = false }
+  else {
+    fail();
+    try { if (d.c === 'sheet') setupMrrs(t.value === 'all' ? undefined : +t.value) } catch (x) { fail(x) }
+    if (d.c === 'mode' || t.value === 'auto') c[d.c] = t.value;
+    else if (d.c !== 'sheet') c[d.c] = t.value.includes(',') ? t.value.split(',').map(Number) : +t.value;
+    S.manual.clear(); S.block.clear();
+  }
+  show();
+};
+$('items').onchange = e => {
+  const x = S.cfg.items.find(x => x.id === e.target.dataset.item);
+  if (x.on && count(S.cfg.items, y => y.on) === 1) { e.target.checked = true; return } /* at least one item stays on */
+  x.on = e.target.checked;
+  remember('item', x.label, x.on);
+  redraw(() => { drawSetup(); render() });
+};
+$('asof').onchange = e => { const d = parseDate(e.target.value); if (d !== null && d > ymd(2000, 1, 1)) { S.asof = d; render() } };
+$('asof').onblur = () => { $('asof').value = iso(S.asof) };
+$('win').onchange = e => {
+  if (e.target.value !== '') S.win = Math.max(0, Math.min(365, Math.round(+e.target.value) || 0));
+  e.target.value = S.win; keep(); render();
+};
+$('sort').onchange = e => { S.sort = e.target.value; keep(); renderList() };
+$('onlydue').onchange = e => { S.every = !e.target.checked; renderList() };
+$('q').oninput = e => { S.q = e.target.value; renderList() };
+
+$('nav').onclick = e => { const b = e.target.closest('[data-view]'); if (b) go(b.dataset.view) };
+$('board').onclick = e => { const r = e.target.closest('[data-det]'); if (r) { S.det = r.dataset.det; renderList(); go('names'); scrollTo(0, 0); $('tabs').focus() } };
+$('tabs').onchange = e => { S.det = e.target.value; renderList() };
+$('mdet').onchange = e => { S.month = e.target.value; renderMonths() };
+$('todo').onclick = e => { if (e.target.id === 'jump') { go('checks'); $('navChecks').focus() } };
+
+$('review').onchange = e => { const t = e.target; if (t.dataset.assign && t.value) { S.manual.set(t.dataset.assign, {det: t.value}); render() } };
+$('review').onclick = e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  const d = b.dataset;
+  if (b.id === 'copy') {
+    const box = $('report');
+    box.select();
+    navigator.clipboard?.writeText(box.value).then(() => { b.textContent = 'Copied' }, () => { b.textContent = 'Press Ctrl+C to copy' });
+    return;
+  }
+  if (d.detFor) S.manual.set(d.detFor, {det: d.to});
+  else if (d.same) S.manual.set(d.same, {det: V.left.find(m => m.key === d.m).det, key: d.m});
+  else if (d.split) S.block.add(d.split + '|' + d.m);
+  else if (d.undo) S.manual.delete(d.undo);
+  else return;
+  render();
+};
+$('printAll').onclick = () => doPrint($('printDet').value);
+$('printOne').onclick = () => doPrint(S.det, S.q);
+$('clear').onclick = () => location.reload();
+
+function loadSample() {
+  const last = 'Abbott Barlow Castillo Dawson Eklund Farrow Goodwin Hale Ibarra Jennings Kowalski Lindqvist Moreno Nakamura Osborne Pruitt Quintero Rhodes Sandoval Tran Underwood Vance Whitaker Yates Zimmer Ashby Boone Crowley'.split(' ');
+  const first = 'Alex Blair Casey Drew Emery Finley Gray Harper Indigo Jordan Kai Logan Morgan Noel'.split(' '), ranks = 'AD2 AT1 AZ3 AE2 PR2 AWV1 IT2 ATAN LT LTJG YN1 AMC'.split(' '), dets = ['Det Alpha', 'Det Bravo', 'Homeguard'];
+  const mrrs = [['Name', 'Rank', 'PHA Due', 'Dental Class', 'Dental Due', 'HIV Due', 'Audiogram Due']], muster = [['Rank', 'Name', 'Det']];
+  last.forEach((l, i) => {
+    const f = first[i % 14], rank = ranks[i % 12], due = k => S.asof + 25569 + (i * 37 + k * 91) % 330 - 28;
+    mrrs.push([(l + ' ' + f).toUpperCase(), rank, i === 9 ? '' : due(1), i === 12 ? 3 : 1, i === 17 ? '' : due(2), due(3) + 120, due(4) + 60]);
+    if (i !== 20) muster.push([rank, l + ', ' + (i === 5 ? 'Fin' : f), dets[i % 3]]);
+  });
+  muster.push(['AO3', 'Merrick, Sage', 'Det Bravo']);
+  const sheet = rows => [{name: 'Sample', rows, cont: new Set()}];
+  use('r', sheet(muster), 'Made-up muster');
+  use('m', sheet(mrrs), 'Made-up export');
+  scrollTo(0, 0);
+}
+$('sample').onclick = loadSample;
+
+/* ==================== 10. Privacy notice and tutorial ==================== */
+
+$('privacy').onclick = () => { $('quiet').checked = S.agreed; $('notice').showModal() };
+$('agree').onclick = () => { S.agreed = $('quiet').checked; keep(); $('notice').close() };
+$('notice').addEventListener('cancel', e => e.preventDefault()); /* Esc doesn't skip it */
+
+const TOUR = [
+  {at: '#files', title: 'Add your two files', text: 'The muster sheet gives each name and det. The MRRS export gives the due dates. File names don\'t matter. Check that the counts shown here look right.'},
+  {at: '#controls', title: 'Set the date and items', text: '"As of" is the day everything is measured against. Untick any item you don\'t need, because every ticked item counts toward "in date".'},
+  {at: '#board', view: 'overview', title: 'Read the overview', text: 'One row per det. "In date" is the share of people with nothing overdue and no missing dates. Choose a det to open its names.'},
+  {at: '#filters', view: 'names', title: 'Find people', text: 'Pick a det, search for a name, or tick "Only people due" for a hit list. Everyone on the muster is listed, even if MRRS doesn\'t have them.'},
+  {at: '#review summary', view: 'checks', title: 'Settle the unclear names', text: 'Some names won\'t match exactly. Choose their det here, and undo any match that\'s wrong. Do this before you print.'},
+  {at: '#map', view: 'settings', title: 'Fix a misread column', text: 'If the wrong column was used, change it here. This is also where you set the unit name and page marking for printouts.'},
+  {at: '#printBox', title: 'Print or save a PDF', text: 'Pick one det, or print them all. Every det starts on its own page, sideways. If "Only people due" is ticked, only those people are printed. Choose "Save as PDF" as the printer to get a file.'}
+];
+let stop = 0, borrowed = false, viewBefore = '';
+const seen = el => el && el.getClientRects().length > 0;
+
+function placeTip() {
+  const el = document.querySelector(TOUR[stop].at), t = $('tip');
+  if ($('tour').hidden || !seen(el)) return;
+  const a = el.getBoundingClientRect(), w = innerWidth, h = innerHeight, top = Math.max(6, a.top - 6), bottom = Math.min(h - 6, a.bottom + 6);
+  Object.assign($('spot').style, {left: a.left - 6 + 'px', width: a.width + 12 + 'px', top: top + 'px', height: Math.max(0, bottom - top) + 'px'});
+  const y = bottom + 12 + t.offsetHeight < h ? bottom + 12 : top - 12 - t.offsetHeight > 0 ? top - 12 - t.offsetHeight : h - t.offsetHeight - 12;
+  Object.assign(t.style, {left: Math.max(12, Math.min(a.left, w - t.offsetWidth - 12)) + 'px', top: Math.max(12, y) + 'px'});
+}
+function showStop(n, step) {
+  /* skips anything that isn't on the page, such as due dates when only a muster is loaded */
+  for (; n >= 0 && n < TOUR.length; n += step) {
+    if (TOUR[n].view) go(TOUR[n].view);
+    if (seen(document.querySelector(TOUR[n].at))) break;
+  }
+  if (n < 0) return;
+  if (n >= TOUR.length) return endTour();
+  stop = n;
+  $('tipTitle').textContent = TOUR[n].title;
+  $('tipText').textContent = TOUR[n].text;
+  $('tipCount').textContent = `${n + 1} of ${TOUR.length}`;
+  $('tipBack').disabled = n === 0;
+  $('tipNext').textContent = n === TOUR.length - 1 ? 'Done' : 'Next';
+  const el = document.querySelector(TOUR[n].at), box = el.getBoundingClientRect();
+  if (box.top < 0 || box.bottom > innerHeight) el.scrollIntoView({block: box.height > innerHeight / 2 ? 'start' : 'center'});
+  placeTip();
+  $('tipNext').focus({preventScroll: true});
+}
+function startTour() {
+  borrowed = !S.m && !S.r;
+  viewBefore = S.view;
+  if (borrowed) loadSample();
+  for (const x of document.querySelectorAll('header,main,footer')) x.inert = true;
+  $('tour').hidden = false;
+  showStop(0, 1);
+}
+function endTour() {
+  $('tour').hidden = true;
+  for (const x of document.querySelectorAll('header,main,footer')) x.inert = false;
+  if (borrowed) { S.m = S.r = null; S.mf = S.rf = ''; S.cfg = {}; S.det = S.month = '*'; S.view = 'overview'; V = undefined; for (const k of ['list', 'board', 'review', 'months']) $(k).textContent = ''; show() }
+  else go(viewBefore);
+  scrollTo(0, 0);
+  $('help').focus();
+}
+$('help').onclick = $('help2').onclick = startTour;
+$('tipNext').onclick = () => showStop(stop + 1, 1);
+$('tipBack').onclick = () => showStop(stop - 1, -1);
+$('tipEnd').onclick = endTour;
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('tour').hidden) endTour() });
+addEventListener('resize', placeTip);
+addEventListener('scroll', placeTip, true);
+
+/* some browsers refill old form values after a refresh */
+$('sort').value = S.sort = S.sort === 'name' ? 'name' : 'urgent';
+$('onlydue').checked = false;
+$('q').value = '';
+show();
+if (!S.agreed) $('notice').showModal();
+</script>
+</body>
+</html>
