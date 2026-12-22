@@ -1,0 +1,6 @@
+# keep rosters and printouts out of the repository
+*.xls
+*.xlsx
+*.xlsm
+*.csv
+*.pdf

@@ -8,7 +8,7 @@
 <!-- This policy makes the browser refuse every network request from the page. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='2' fill='%2314233b'/%3E%3Cpath d='M3 4h6v2H3zM3 7h10v2H3zM3 10h4v2H3z' fill='%23fff'/%3E%3C/svg%3E">
-<title>Det Readiness Board</title>
+<title>Det Due List</title>
 <style>
 :root{
   color-scheme:light dark;
@@ -193,7 +193,7 @@ dialog .foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-con
 </head>
 <body>
 <header><div class="bar-in">
-  <h1 id="title">Det Readiness Board</h1>
+  <h1 id="title">Det Due List</h1>
   <div class="row">
     <button class="btn" id="help">Tutorial</button>
     <span id="actions" class="row" hidden>
@@ -206,7 +206,7 @@ dialog .foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-con
   <div id="err" class="err" role="alert" hidden></div>
   <div id="load">
     <div class="intro">
-      <h2>PHA and dental readiness, split by det</h2>
+      <h2>PHA and dental due dates, by det</h2>
       <p class="soft">Add the muster sheet for names and dets, and the MRRS export for due dates. The two are matched by name.</p>
     </div>
     <div class="slots" id="files">
@@ -256,7 +256,7 @@ dialog .foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-con
     <div data-panel="settings" class="grid" id="map"></div>
   </div>
 </main>
-<footer><span>Not an official government site.</span><button class="link" id="privacy">Privacy and copyright</button><button class="link" id="version">Version 1.6</button></footer>
+<footer><span>A personal project, not endorsed by the U.S. Navy or the Department of Defense.</span><button class="link" id="privacy">Privacy and license</button><button class="link" id="version">Version 1.7</button></footer>
 <dialog id="notice" aria-labelledby="noticeTitle">
   <h2 id="noticeTitle">Before you load a roster</h2>
   <div class="body" tabindex="0">
@@ -267,23 +267,24 @@ dialog .foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-con
     <li>If you opened this from a web address, the host can see that the page was visited, but not your files.</li>
   </ul>
   <p>Rosters and MRRS exports contain personal and medical information. Use them only on a government or command-approved device, and follow your command's DoD, HIPAA and Privacy Act rules.</p>
-  <h3>Copyright and use</h3>
-  <p>© 2026 the author of Det Readiness Board. All rights reserved. The code, design and text belong to the author.</p>
-  <p>You may use the board as it is offered here. Without the author's written permission, don't copy or change it, share or sell your own version of it, or build any part of it into another product or system, including a government one.</p>
-  <p>The author made this on personal time with personal equipment, not as part of official duties. It isn't a work of the United States Government under 17 U.S.C. § 105, and it isn't in the public domain.</p>
+  <h3>Not official</h3>
+  <p>This is a personal project. It isn't endorsed by or affiliated with the U.S. Navy, the Department of Defense, or any command. The author made it on personal time with personal equipment, not as part of official duties, and it isn't a work of the United States Government under 17 U.S.C. § 105.</p>
+  <h3>Copyright and license</h3>
+  <p>© 2026 the author of Det Due List. Shared under the MIT License: you may use, copy, change and share it, as long as the copyright and license notice stay with it. It comes as is, with no warranty of any kind.</p>
   </div>
   <div class="foot"><label class="c"><input type="checkbox" id="quiet" autocomplete="off">Don't show this again on this device</label><button class="btn main" id="agree" autofocus>I understand</button></div>
 </dialog>
 <dialog id="history" aria-labelledby="historyTitle">
   <h2 id="historyTitle">Version history</h2>
   <div class="body" tabindex="0">
+    <h3>1.7, 22 Dec 2026</h3><ul><li>Renamed Det Due List.</li><li>Added a notice that this isn't an official project, and made the license terms match.</li><li>Saved PDFs are named with the det and date.</li></ul>
     <h3>1.6, 22 Dec 2026</h3><ul><li>Copyright notice and version history.</li></ul>
     <h3>1.5, 22 Dec 2026</h3><ul><li>Printing is landscape, one line per person, with every det on its own pages.</li><li>Choose one det to print, or all of them.</li></ul>
     <h3>1.4, 22 Dec 2026</h3><ul><li>Cleaner layout with Overview, Names, Checks and Settings tabs.</li><li>Tutorial and privacy notice.</li></ul>
     <h3>1.3, 22 Dec 2026</h3><ul><li>Unclear matches are left for you to decide, and wrong ones can be undone.</li><li>Items due today count as overdue.</li><li>Rows that can't be used are listed instead of dropped.</li></ul>
     <h3>1.2, 22 Dec 2026</h3><ul><li>HIV lab, audiogram and immunization counts.</li><li>Dental class 3 and 4 count as overdue.</li></ul>
     <h3>1.1, 22 Dec 2026</h3><ul><li>Reads muster forms with a detachment box on each tab.</li><li>Everyone on the muster is listed with their det, even without an MRRS record.</li></ul>
-    <h3>1.0, 22 Dec 2026</h3><ul><li>First version: PHA and dental readiness by det.</li></ul>
+    <h3>1.0, 22 Dec 2026</h3><ul><li>First version: PHA and dental due dates by det.</li></ul>
   </div>
   <div class="foot"><span></span><button class="btn main" id="historyClose" autofocus>Close</button></div>
 </dialog>
@@ -464,7 +465,7 @@ async function readFile(file) {
   if (b[0] === 0xd0 && b[1] === 0xcf)
     throw new Problem('This is an older .xls file or it has a password. Open it in Excel, remove any password, and save it as .xlsx.');
   if (b[0] === 0x25 && b[1] === 0x50)
-    throw new Problem('This is a PDF. The board needs the spreadsheet itself, as .xlsx or .csv.');
+    throw new Problem('This is a PDF. This page needs the spreadsheet itself, as .xlsx or .csv.');
   let t;
   if (b[0] === 0xff && b[1] === 0xfe) t = new TextDecoder('utf-16le').decode(b);
   else try { t = new TextDecoder('utf-8', {fatal: true}).decode(b) } catch { t = new TextDecoder('windows-1252').decode(b) }
@@ -737,10 +738,10 @@ const S = {
 };
 const KEPT = ['agreed', 'win', 'unit', 'mark', 'summary', 'sort', 'picks'];
 try {
-  const p = JSON.parse(localStorage.getItem('detboard') || '{}');
+  const p = JSON.parse(localStorage.getItem('detduelist') || '{}');
   for (const k of KEPT) if (p[k] !== null && typeof p[k] === typeof S[k]) S[k] = p[k];
 } catch {}
-const keep = () => { try { localStorage.setItem('detboard', JSON.stringify(Object.fromEntries(KEPT.map(k => [k, S[k]])))) } catch {} };
+const keep = () => { try { localStorage.setItem('detduelist', JSON.stringify(Object.fromEntries(KEPT.map(k => [k, S[k]])))) } catch {} };
 const picked = (kind, label, normal) => S.picks[kind + ':' + label.toLowerCase()] ?? normal;
 const remember = (kind, label, on) => { S.picks[kind + ':' + label.toLowerCase()] = on; keep() };
 
@@ -923,7 +924,7 @@ const count = (l, f) => l.reduce((n, x) => n + (f(x) ? 1 : 0), 0);
 const when = d => d <= S.asof ? 'over' : d <= S.asof + S.win ? 'soon' : 'ok';
 
 /* One person's status for one item. k is the status; t and sub are what the list shows. */
-function status(it, r, odd) {
+function itemStatus(it, r, odd) {
   const note = t => { const key = it.label + ': ' + t; odd.set(key, (odd.get(key) || 0) + 1) };
   if (it.key === 'imm') {
     const cols = it.cols.filter(x => x.on);
@@ -972,7 +973,7 @@ function readPeople(items) {
       if (!some.length) return;
       const r = at.map(j => j < 0 ? '' : row[j] ?? ''), full = cellName(r, c.name), raw = showName(full);
       const skip = why => { skipped.push({at: (S.m.length > 1 ? s.name + ' ' : '') + 'row ' + (i + 1), why, t: full || some[0]}) };
-      if (prev && s.cont.has(i + ',' + nameAt)) return fill(prev, items.map(it => status(it, r, odd)));
+      if (prev && s.cont.has(i + ',' + nameAt)) return fill(prev, items.map(it => itemStatus(it, r, odd)));
       if (!/\p{L}{2}/u.test(raw)) return skip('no name');
       if (R.marking.test(full)) return skip('marking');
       if (clean(full) === cellName(c.head, c.name)) return; /* headings repeated down the sheet */
@@ -984,7 +985,7 @@ function readPeople(items) {
       const same = row.map(clean).join('|');
       if (exact.has(same)) return skip('exact repeat of another row');
       exact.add(same);
-      const st = items.map(it => status(it, r, odd)), id = flat(raw) + '|' + flat(rank), twin = across.get(id);
+      const st = items.map(it => itemStatus(it, r, odd)), id = flat(raw) + '|' + flat(rank), twin = across.get(id);
       if (twin && twin.k !== k) { fill(twin.p, st); return } /* same person on two tabs */
       prev = {id: k + ':' + i, raw, p, rank, det: '', how: '', st, own: c.mdet >= 0 ? clean(r[c.mdet]) : ''};
       people.push(prev);
@@ -1044,7 +1045,7 @@ function boardHtml(click) {
   const row = (d, l, m, total) => {
     const open = total ? '<tr class="tot">' : click ? `<tr data-det="${esc(d)}">` : '<tr>';
     return open + `<td class="det">${total || !click ? esc(d) : `<button class="link" data-go="${esc(d)}">${esc(d)}</button>`}</td>${num(l.length)}${gone ? num(m) : ''}
-      <td class="n pct">${pct(l)}</td><td>${bar(l)}</td>${V.items.map((it, i) => {
+      <td class="n pct">${pct(l)}</td><td>${bar(l)}</td>${V.items.map((_, i) => {
       const o = count(l, p => p.st[i].k === 'over'), s = count(l, p => p.st[i].k === 'soon'), n = count(l, p => p.st[i].k === 'none');
       return (many ? [o + n, s] : [o, s, n]).map(num).join('');
     }).join('')}</tr>`;
@@ -1159,7 +1160,7 @@ function renderReview() {
   /* readings of the MRRS file that a person should confirm */
   const facts = [];
   if (S.m) {
-    for (const it of V.items) if (it.assumed) facts.push(`The heading "${esc(it.head)}" doesn't say whether it's a due date. ${it.last ? `Most of its dates are in the past, so the board treats them as the date last done, due again ${it.months} months later.` : 'The board treats it as the due date.'} You can change this in Settings.`);
+    for (const it of V.items) if (it.assumed) facts.push(`The heading "${esc(it.head)}" doesn't say whether it's a due date. ${it.last ? `Most of its dates are in the past, so the page treats them as the date last done, due again ${it.months} months later.` : 'The page treats it as the due date.'} You can change this in Settings.`);
     V.items.forEach((it, i) => {
       const n = count(V.people, p => p.st[i].k === 'none');
       if (it.key !== 'imm' && n > V.people.length / 4) facts.push(`${esc(it.label)} has no date for ${n} of ${plural(V.people.length, 'person', 'people')}, and that counts as not in date. If it isn't required for everyone, ask medical or untick it.`);
@@ -1202,7 +1203,7 @@ function render() {
   go(S.view);
   const chosen = $('printDet').value;
   $('printDet').innerHTML = '<option value="*">All dets, one by one</option>' + allDets().map(d => `<option value="${esc(d)}"${d === chosen ? ' selected' : ''}>${esc(d)}</option>`).join('');
-  $('title').textContent = S.unit ? S.unit + ' readiness' : 'Det Readiness Board';
+  $('title').textContent = 'Det Due List' + (S.unit ? ', ' + S.unit : '');
   const n = V.people.length, ok = ready(V.people), late = count(V.people, p => p.k === 'over'), none = n - ok - late;
   $('lead').textContent = !S.m ? `${plural(V.muster.length, 'name')} in ${plural(V.dets.length, 'det')} on the muster sheet.`
     : !n ? 'No people were found in the MRRS export.'
@@ -1228,7 +1229,7 @@ function drawPrint(which) {
   if (!V) { $('print').textContent = 'Nothing is loaded yet.'; return }
   const mark = S.mark ? `<div class="mark">${esc(S.mark)}</div>` : '', wide = V.items.length > 2;
   const asof = (S.unit ? esc(S.unit) + ', ' : '') + 'as of ' + fmt(S.asof), window_ = `, due soon means within ${plural(S.win, 'day')}`;
-  const summary = which === '*' && S.m && S.summary ? `<div class="sheet">${mark}<h2>Readiness by det</h2><p class="meta">${asof}${window_}</p><div class="legend" style="margin-bottom:8pt">${legend()}</div><table class="sum${wide ? ' many' : ''}">${boardHtml(false)}</table></div>` : '';
+  const summary = which === '*' && S.m && S.summary ? `<div class="sheet">${mark}<h2>Due dates by det</h2><p class="meta">${asof}${window_}</p><div class="legend" style="margin-bottom:8pt">${legend()}</div><table class="sum${wide ? ' many' : ''}">${boardHtml(false)}</table></div>` : '';
   const pages = allDets().filter(d => which === '*' || d === which).map(d => {
     const l = entries(d), people = inDet(d);
     if (S.q && !l.length) return '';
@@ -1244,7 +1245,10 @@ function drawPrint(which) {
 let printing = null, printSearch = '', tabTitle = document.title;
 function doPrint(which, search = '') { printing = which; printSearch = search; fillPrint(which, search); window.print() }
 /* also covers Ctrl+P, and names the saved PDF */
-addEventListener('beforeprint', () => { printing === null ? fillPrint(S.det, S.q) : fillPrint(printing, printSearch); document.title = ((S.unit || 'Det') + ' readiness ' + (V ? iso(S.asof) : '')).trim() });
+addEventListener('beforeprint', () => { printing === null ? fillPrint(S.det, S.q) : fillPrint(printing, printSearch); 
+  const det = printing ?? S.det;
+  document.title = ['Det Due List', S.unit, det === '*' ? '' : det, V ? iso(S.asof) : ''].filter(Boolean).join(' ');
+});
 addEventListener('afterprint', () => { printing = null; document.title = tabTitle; $('print').textContent = '' });
 
 /* ==================== 9. Controls ==================== */
@@ -1414,11 +1418,11 @@ const TOUR = [
   {at: '#map', view: 'settings', title: 'Fix a misread column', text: 'If the wrong column was used, change it here. This is also where you set the unit name and page marking for printouts.'},
   {at: '#printBox', title: 'Print or save a PDF', text: 'Pick one det, or print them all. Every det starts on its own page, sideways. If "Only people due" is ticked, only those people are printed. Choose "Save as PDF" as the printer to get a file.'}
 ];
-let stop = 0, borrowed = false, viewBefore = '';
+let tourAt = 0, borrowed = false, viewBefore = '';
 const seen = el => el && el.getClientRects().length > 0;
 
 function placeTip() {
-  const el = document.querySelector(TOUR[stop].at), t = $('tip');
+  const el = document.querySelector(TOUR[tourAt].at), t = $('tip');
   if ($('tour').hidden || !seen(el)) return;
   const a = el.getBoundingClientRect(), w = innerWidth, h = innerHeight, top = Math.max(6, a.top - 6), bottom = Math.min(h - 6, a.bottom + 6);
   Object.assign($('spot').style, {left: a.left - 6 + 'px', width: a.width + 12 + 'px', top: top + 'px', height: Math.max(0, bottom - top) + 'px'});
@@ -1433,7 +1437,7 @@ function showStop(n, step) {
   }
   if (n < 0) return;
   if (n >= TOUR.length) return endTour();
-  stop = n;
+  tourAt = n;
   $('tipTitle').textContent = TOUR[n].title;
   $('tipText').textContent = TOUR[n].text;
   $('tipCount').textContent = `${n + 1} of ${TOUR.length}`;
@@ -1461,8 +1465,8 @@ function endTour() {
   $('help').focus();
 }
 $('help').onclick = $('help2').onclick = startTour;
-$('tipNext').onclick = () => showStop(stop + 1, 1);
-$('tipBack').onclick = () => showStop(stop - 1, -1);
+$('tipNext').onclick = () => showStop(tourAt + 1, 1);
+$('tipBack').onclick = () => showStop(tourAt - 1, -1);
 $('tipEnd').onclick = endTour;
 addEventListener('keydown', e => { if (e.key === 'Escape' && !$('tour').hidden) endTour() });
 addEventListener('resize', placeTip);

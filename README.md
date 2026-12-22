@@ -1,7 +1,30 @@
-Copyright © 2026 Hatch Hatch. All rights reserved.
+# Det Due List
 
-NOTICE: This software, including all source code, design, logic, and associated documentation, is the sole and exclusive intellectual property of the author. All rights are reserved.
+A single web page that lists who is due for PHA, dental and other medical items, split by det.
 
-PROHIBITED USES: Without the express written permission of the author, no person or organization may: (1) copy or reproduce this software in whole or in part; (2) modify, adapt, or create derivative works; (3) distribute, publish, or sublicense this software; or (4) incorporate any portion of this software into any other application, system, or product, including but not limited to government information systems.
+It reads two spreadsheets, a muster sheet and an MRRS export, and matches them by name.
 
-GOVERNMENT WORK DISCLAIMER: This work was developed solely on personal time, using personal equipment and resources, and entirely outside the scope of the author's official military duties. It does not constitute a work of the United States Government under 17 U.S.C. § 105 and is not in the public domain.
+## Use it
+
+Open the site, or download `index.html` and open it in Chrome or Edge. It works offline.
+
+1. Add the muster sheet. Names and dets come from inside the file.
+2. Add the MRRS export for due dates.
+3. Settle anything listed under **Checks**.
+4. Print one det, or all of them. Each det starts on its own page.
+
+The **Tutorial** button walks through it with made-up people.
+
+## Privacy
+
+Files are read in the browser and never uploaded. Names and dates are cleared when the tab is refreshed or closed. Only settings are saved, in the browser.
+
+**Never add a roster, an MRRS export or a printout to this repository.**
+
+## Not official
+
+This is a personal project. It isn't endorsed by or affiliated with the U.S. Navy, the Department of Defense, or any command. It was made on personal time with personal equipment, not as part of official duties, and it isn't a work of the United States Government under 17 U.S.C. § 105.
+
+## License
+
+Copyright © 2026 Axera. Shared under the [MIT License](LICENSE), as is and with no warranty.
