@@ -142,6 +142,10 @@ textarea{width:100%;font:13px/1.5 ui-monospace,Consolas,monospace;background:var
 dialog{border:1px solid var(--edge);border-radius:6px;padding:24px;max-width:540px;width:calc(100% - 32px);background:var(--page);color:var(--ink)}
 dialog::backdrop{background:rgba(15,20,27,.5)}
 dialog ul{margin:12px 0;padding-left:18px;display:grid;gap:6px}
+dialog .body{max-height:min(62vh,520px);overflow:auto;margin-top:4px;padding-right:8px}
+dialog .body h3{margin-top:18px}
+dialog .body h3+p,dialog .body p+p{margin-top:6px}
+dialog .body h3+ul{margin:6px 0 0}
 dialog .foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:20px}
 #shade{position:fixed;inset:0;z-index:5}
 #spot{position:fixed;z-index:6;border-radius:4px;box-shadow:0 0 0 2px var(--act),0 0 0 9999px rgba(15,20,27,.5);pointer-events:none}
@@ -252,9 +256,10 @@ dialog .foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-con
     <div data-panel="settings" class="grid" id="map"></div>
   </div>
 </main>
-<footer><span>Not an official government site.</span><button class="link" id="privacy">Privacy notice</button></footer>
+<footer><span>Not an official government site.</span><button class="link" id="privacy">Privacy and copyright</button><button class="link" id="version">Version 1.6</button></footer>
 <dialog id="notice" aria-labelledby="noticeTitle">
   <h2 id="noticeTitle">Before you load a roster</h2>
+  <div class="body" tabindex="0">
   <ul>
     <li>Your files are opened by this browser and stay on this computer. The page is blocked from sending data anywhere.</li>
     <li>Names and dates are held only while the tab is open. Refreshing or closing it clears them. Pages you print or save as PDF are yours to protect.</li>
@@ -262,7 +267,25 @@ dialog .foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-con
     <li>If you opened this from a web address, the host can see that the page was visited, but not your files.</li>
   </ul>
   <p>Rosters and MRRS exports contain personal and medical information. Use them only on a government or command-approved device, and follow your command's DoD, HIPAA and Privacy Act rules.</p>
+  <h3>Copyright and use</h3>
+  <p>© 2026 the author of Det Readiness Board. All rights reserved. The code, design and text belong to the author.</p>
+  <p>You may use the board as it is offered here. Without the author's written permission, don't copy or change it, share or sell your own version of it, or build any part of it into another product or system, including a government one.</p>
+  <p>The author made this on personal time with personal equipment, not as part of official duties. It isn't a work of the United States Government under 17 U.S.C. § 105, and it isn't in the public domain.</p>
+  </div>
   <div class="foot"><label class="c"><input type="checkbox" id="quiet" autocomplete="off">Don't show this again on this device</label><button class="btn main" id="agree" autofocus>I understand</button></div>
+</dialog>
+<dialog id="history" aria-labelledby="historyTitle">
+  <h2 id="historyTitle">Version history</h2>
+  <div class="body" tabindex="0">
+    <h3>1.6, 22 Dec 2026</h3><ul><li>Copyright notice and version history.</li></ul>
+    <h3>1.5, 22 Dec 2026</h3><ul><li>Printing is landscape, one line per person, with every det on its own pages.</li><li>Choose one det to print, or all of them.</li></ul>
+    <h3>1.4, 22 Dec 2026</h3><ul><li>Cleaner layout with Overview, Names, Checks and Settings tabs.</li><li>Tutorial and privacy notice.</li></ul>
+    <h3>1.3, 22 Dec 2026</h3><ul><li>Unclear matches are left for you to decide, and wrong ones can be undone.</li><li>Items due today count as overdue.</li><li>Rows that can't be used are listed instead of dropped.</li></ul>
+    <h3>1.2, 22 Dec 2026</h3><ul><li>HIV lab, audiogram and immunization counts.</li><li>Dental class 3 and 4 count as overdue.</li></ul>
+    <h3>1.1, 22 Dec 2026</h3><ul><li>Reads muster forms with a detachment box on each tab.</li><li>Everyone on the muster is listed with their det, even without an MRRS record.</li></ul>
+    <h3>1.0, 22 Dec 2026</h3><ul><li>First version: PHA and dental readiness by det.</li></ul>
+  </div>
+  <div class="foot"><span></span><button class="btn main" id="historyClose" autofocus>Close</button></div>
 </dialog>
 <div id="tour" hidden>
   <div id="shade"></div><div id="spot"></div>
@@ -1377,6 +1400,8 @@ $('sample').onclick = loadSample;
 /* ==================== 10. Privacy notice and tutorial ==================== */
 
 $('privacy').onclick = () => { $('quiet').checked = S.agreed; $('notice').showModal() };
+$('version').onclick = () => $('history').showModal();
+$('historyClose').onclick = () => $('history').close();
 $('agree').onclick = () => { S.agreed = $('quiet').checked; keep(); $('notice').close() };
 $('notice').addEventListener('cancel', e => e.preventDefault()); /* Esc doesn't skip it */
 
